@@ -290,6 +290,7 @@ function makeHtmlEmail(data) {
       </div>
       <div class="footer">
         <strong>MJ Reclame</strong><br>
+        <a href="tel:+31683269533" style="white-space:nowrap">+31 6 832 69 533</a><br>
         ${esc(copy.footer)}<br>
         <a href="${esc(siteUrl)}">${esc(siteUrl)}</a>
       </div>
@@ -330,6 +331,7 @@ function makeTextEmail(data) {
   lines.push("Jeśli do formularza dodano logo, projekt lub plik graficzny, uwzględnimy go przy wycenie DTF.");
   lines.push("");
   lines.push("MJ Reclame");
+  lines.push("+31 6 832 69 533");
   return lines.join("\n");
 }
 

@@ -893,7 +893,7 @@
   <header class="head">
     <div class="brand">
       <img src="/assets/logo-mj-reclame-transparent.png" alt="MJ Reclame">
-      <div class="company"><strong>MJ Reclame</strong><br>BTW: NL004692781B08 • KvK: 89116453<br>info@reclamemj.nl • www.reclamemj.nl</div>
+      <div class="company"><strong>MJ Reclame</strong><br>BTW: NL004692781B08 • KvK: 89116453<br>info@reclamemj.nl • www.reclamemj.nl<br>+31 6 832 69 533<br>IBAN: NL08 INGB 0101 3290 83 (ING)</div>
     </div>
     <div class="doc-title"><div class="eyebrow">Dokument handlowy</div><h1>${esc(typeLabel)}</h1><div class="number">${esc(q.quote_number)}</div></div>
   </header>
@@ -918,7 +918,7 @@
 
   <section class="accept"><h3>Akceptacja ${acceptanceLabel}</h3><p>Akceptuję dokument nr <strong>${esc(q.quote_number)}</strong> i zlecam realizację zgodnie z przedstawionym zakresem oraz warunkami.</p><div class="signature"><div class="line">Data</div><div class="line">Imię i nazwisko / firma</div><div class="line">Podpis</div></div></section>
 
-  <footer class="foot">MJ Reclame • BTW NL004692781B08 • KvK 89116453 • info@reclamemj.nl • www.reclamemj.nl</footer>
+  <footer class="foot">MJ Reclame • BTW NL004692781B08 • KvK 89116453 • info@reclamemj.nl • www.reclamemj.nl • +31 6 832 69 533</footer>
 </main>
 </body>
 </html>`;
