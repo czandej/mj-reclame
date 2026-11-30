@@ -22,8 +22,8 @@
     { key:'chest-right', group:'chest-right',  price:3.00, side:'front', pl:'Prawa pierś — małe logo',         nl:'Rechterborst — klein logo' },
     { key:'sleeve-left', group:'sleeve-left',  price:3.00, side:'front', pl:'Lewy rękaw — małe logo',          nl:'Linkermouw — klein logo' },
     { key:'sleeve-right',group:'sleeve-right', price:3.00, side:'front', pl:'Prawy rękaw — małe logo',         nl:'Rechtermouw — klein logo' },
-    { key:'front-a5',    group:'front-center', price:4.50, side:'front', pl:'Przód — nadruk A5',               nl:'Voorzijde — print A5' },
-    { key:'back-large',  group:'back-large',   price:6.00, side:'back',  pl:'Plecy — duży nadruk',             nl:'Rug — grote print' },
+    { key:'front-a5',    group:'front-center', price:4.50, side:'front', pl:'Przód — nadruk A5',               nl:'Voorzijde — bedrukking A5' },
+    { key:'back-large',  group:'back-large',   price:6.00, side:'back',  pl:'Plecy — duży nadruk',             nl:'Achterzijde — grote bedrukking' },
     { key:'custom',      group:'custom',       price:null, side:'other', pl:'Inne miejsce — wycena indywidualna', nl:'Andere positie — individuele offerte' }
   ];
 
@@ -37,11 +37,11 @@
       noPrint:'bez nadruku', selectedPrint:'Wybrane nadruki', components:'Składowe ceny / 1 szt.', shirt:'Koszulka', qtyLabel:'Ilość sztuk', individual:'wycena indywidualna'
     },
     nl: {
-      base:'Prijs vanaf', net:'netto', gross:'bruto', print:'Bedrukking', one:'1 stuk met gekozen bedrukking', total:'Totaal netto', totalGross:'Totaal bruto', shipping:'Verzendkosten worden apart toegevoegd.',
-      choose:'Kies de printpositie', hint:'Je kunt meerdere posities tegelijk kiezen. Midden op de voorzijde is printformaat A5 beschikbaar.',
+      base:'Prijs vanaf', net:'netto', gross:'bruto', print:'Bedrukking', one:'1 stuk met gekozen bedrukking', total:'Totaal netto', totalGross:'Totaal bruto', shipping:'Verzendkosten worden apart berekend.',
+      choose:'Kies de plaats van de bedrukking', hint:'Je kunt meerdere posities tegelijk kiezen. In het midden van de voorzijde is bedrukking in A5-formaat mogelijk.',
       front:'VOORZIJDE', back:'ACHTERZIJDE', frontGroup:'Voorzijde en mouwen', backGroup:'Achterzijde / anders', custom:'Een afwijkende positie wordt individueel geoffreerd.',
-      pricingTitle:'Hoe wordt de prijs berekend?', pricingLead:'Eindprijs = basisprijs kleding + gekozen DTF-prints + verzending.',
-      step1:'1. Kies kleding', step2:'2. Kies printposities', step3:'3. Vul het aantal in', step4:'4. Verzending apart',
+      pricingTitle:'Hoe wordt de prijs berekend?', pricingLead:'Eindprijs = basisprijs kleding + gekozen DTF-bedrukkingen + verzending.',
+      step1:'1. Kies kleding', step2:'2. Kies de plaatsen voor bedrukking', step3:'3. Vul het aantal in', step4:'4. Verzending apart',
       noPrint:'zonder bedrukking', selectedPrint:'Gekozen bedrukking', components:'Prijsopbouw / 1 stuk', shirt:'Kleding', qtyLabel:'Aantal stuks', individual:'individuele offerte'
     }
   }[lang];

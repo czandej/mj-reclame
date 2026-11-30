@@ -42,14 +42,14 @@
       color: "kleur",
       qty: "aantal",
       remove: "Verwijder",
-      empty: "De lijst is leeg. Kies product, maat, kleur en aantal en klik daarna op “Toevoegen aan aanvraag”.",
+      empty: "De lijst is leeg. Kies het product, de maat, de kleur en het aantal en klik daarna op “Toevoegen aan aanvraag”.",
       added: "Toegevoegd aan aanvraag",
       addToInquiry: "Toevoegen aan aanvraag",
       updated: "Aanvraag bijgewerkt",
       sendBase: "kontakt.html",
       inquiryHeader: "Graag ontvang ik een offerte voor kleding met DTF-bedrukking:",
       graphicsLine: "Het ontwerp / logo voor DTF-bedrukking voeg ik toe als bijlage of stuur ik na contact door.",
-      message: (code, name, size, color, qty) => `Ik ben geïnteresseerd in product ${code}: ${name}. Maat: ${size || ""}. Kleur: ${color || ""}. Aantal: ${qty || ""}. Bedrukking: graag offerte voor DTF-print.`
+      message: (code, name, size, color, qty) => `Ik ben geïnteresseerd in product ${code}: ${name}. Maat: ${size || ""}. Kleur: ${color || ""}. Aantal: ${qty || ""}. Bedrukking: graag een offerte voor DTF-bedrukking.`
     }
   }[lang];
 
@@ -89,12 +89,18 @@
     } catch(e) {}
   }
 
+  function displayPrintLabel(print){
+    if(lang !== "nl") return print.label;
+    const option = window.MJApparelPricing?.printOptions?.find(o => o.key === print.key);
+    return option?.nl || print.label;
+  }
+
   function makeSummary(){
     if(!inquiry.length) return "";
     const lines = [labels.inquiryHeader, ""];
     inquiry.forEach((item, index) => {
       lines.push(`${index + 1}. ${item.name}`);
-      lines.push(`   Kod: ${item.code}`);
+      lines.push(`   ${lang === "nl" ? "Code" : "Kod"}: ${item.code}`);
       lines.push(`   ${lang === "nl" ? "Maat" : "Rozmiar"}: ${item.size}`);
       lines.push(`   ${lang === "nl" ? "Kleur" : "Kolor"}: ${item.color}`);
       lines.push(`   ${lang === "nl" ? "Aantal" : "Ilość"}: ${item.qty}`);
@@ -105,9 +111,9 @@
         }
         item.prints.forEach(p => {
           if(Number.isFinite(Number(p.price))){
-            lines.push(`      ${p.label}: ${formatPrice(p.price)} netto / ${formatPrice(grossPrice(p.price))} ${lang === "nl" ? "bruto" : "brutto"}`);
+            lines.push(`      ${displayPrintLabel(p)}: ${formatPrice(p.price)} netto / ${formatPrice(grossPrice(p.price))} ${lang === "nl" ? "bruto" : "brutto"}`);
           } else {
-            lines.push(`      ${p.label}: ${lang === "nl" ? "individuele offerte" : "wycena indywidualna"}`);
+            lines.push(`      ${displayPrintLabel(p)}: ${lang === "nl" ? "individuele offerte" : "wycena indywidualna"}`);
           }
         });
       } else {
@@ -172,8 +178,8 @@
       `;
       tr.querySelector("b").textContent = item.name || "";
       const details = [];
-      if(item.code) details.push(`Kod: ${item.code}`);
-      if(Array.isArray(item.prints) && item.prints.length) details.push(item.prints.map(p => p.label).join(" • "));
+      if(item.code) details.push(`${lang === "nl" ? "Code" : "Kod"}: ${item.code}`);
+      if(Array.isArray(item.prints) && item.prints.length) details.push(item.prints.map(displayPrintLabel).join(" • "));
       if(Number.isFinite(Number(item.unitNet))){
         details.push(`${lang === "nl" ? "netto/st." : "netto/szt."} ${formatPrice(item.unitNet)}`);
         details.push(`${lang === "nl" ? "bruto/st." : "brutto/szt."} ${formatPrice(Number.isFinite(Number(item.unitGross)) ? item.unitGross : grossPrice(item.unitNet))}`);
@@ -446,7 +452,7 @@
 
     if(summary){
       const printLabel = Array.isArray(item.prints) && item.prints.length
-        ? item.prints.map(p => p.label).join(" • ")
+        ? item.prints.map(displayPrintLabel).join(" • ")
         : (lang === "nl" ? "zonder bedrukking" : "bez nadruku");
       const priceLabel = Number.isFinite(Number(item.unitNet))
         ? ` · ${formatPrice(item.unitNet)} ${lang === "nl" ? "netto/st." : "netto/szt."} · ${formatPrice(Number.isFinite(Number(item.unitGross)) ? item.unitGross : grossPrice(item.unitNet))} ${lang === "nl" ? "bruto/st." : "brutto/szt."}`
@@ -456,7 +462,7 @@
 
     if(link){
       let msg = labels.message(item.code, item.name, item.size, item.color, item.qty);
-      if(Array.isArray(item.prints) && item.prints.length) msg += ` ${lang === "nl" ? "Gekozen bedrukking" : "Wybrane nadruki"}: ${item.prints.map(p => p.label).join("; ")}.`;
+      if(Array.isArray(item.prints) && item.prints.length) msg += ` ${lang === "nl" ? "Gekozen bedrukking" : "Wybrane nadruki"}: ${item.prints.map(displayPrintLabel).join("; ")}.`;
       if(Number.isFinite(Number(item.unitNet))){
         msg += ` ${lang === "nl" ? "Prijs netto per stuk" : "Cena netto za sztukę"}: ${formatPrice(item.unitNet)}.`;
         msg += ` ${lang === "nl" ? "Prijs bruto per stuk" : "Cena brutto za sztukę"}: ${formatPrice(Number.isFinite(Number(item.unitGross)) ? item.unitGross : grossPrice(item.unitNet))}.`;

@@ -55,7 +55,7 @@ function initHeader(){
 }
 
 function initCategories(){
- var panel=document.querySelector('.mj-bg-home .category-panel');if(!panel||panel.querySelector('.mobile-category-toggle'))return;var h=panel.querySelector('h3');if(!h)return;var nl=isNl();var b=document.createElement('button');b.type='button';b.className='mobile-category-toggle';b.setAttribute('aria-expanded','false');b.textContent=nl?'Diensten categorieën':'Kategorie usług';h.insertAdjacentElement('afterend',b);b.addEventListener('click',function(){var open=!panel.classList.contains('mobile-categories-open');panel.classList.toggle('mobile-categories-open',open);b.setAttribute('aria-expanded',open?'true':'false')});
+ var panel=document.querySelector('.mj-bg-home .category-panel');if(!panel||panel.querySelector('.mobile-category-toggle'))return;var h=panel.querySelector('h3');if(!h)return;var nl=isNl();var b=document.createElement('button');b.type='button';b.className='mobile-category-toggle';b.setAttribute('aria-expanded','false');b.textContent=nl?'Dienstencategorieën':'Kategorie usług';h.insertAdjacentElement('afterend',b);b.addEventListener('click',function(){var open=!panel.classList.contains('mobile-categories-open');panel.classList.toggle('mobile-categories-open',open);b.setAttribute('aria-expanded',open?'true':'false')});
 }
 
 function initServices(){
@@ -89,7 +89,7 @@ function initApparelInfo(){
  var sales=document.querySelector('.sales-apparel');if(!sales)return;
  var how=sales.querySelector('.sales-how');
  if(how&&!how.querySelector('.mobile-how-toggle')){
-  var h3=how.querySelector('h3'),ol=how.querySelector('ol'),b=document.createElement('button');b.type='button';b.className='mobile-how-toggle';b.setAttribute('aria-expanded','false');b.innerHTML='<span>'+(isNl()?'Hoe bestellen?':'Jak zamówić?')+'</span><span class="mobile-toggle-arrow" aria-hidden="true">▾</span>';
+  var h3=how.querySelector('h3'),ol=how.querySelector('ol'),b=document.createElement('button');b.type='button';b.className='mobile-how-toggle';b.setAttribute('aria-expanded','false');b.innerHTML='<span>'+(isNl()?'Hoe bestel je?':'Jak zamówić?')+'</span><span class="mobile-toggle-arrow" aria-hidden="true">▾</span>';
   if(h3)h3.insertAdjacentElement('afterend',b);else how.insertBefore(b,how.firstChild);
   how.classList.add('mobile-how-collapsed');if(ol)ol.classList.add('mobile-how-body');
   b.addEventListener('click',function(){var open=how.classList.toggle('mobile-how-open');b.setAttribute('aria-expanded',open?'true':'false')});
@@ -122,7 +122,7 @@ function initSalesFilterSelect(){
  var group=toolbar.querySelector('.sales-filters');
  var wrap=document.createElement('label');wrap.className='mobile-sales-filter-wrap';
  var caption=document.createElement('span');caption.className='mobile-sales-filter-caption';caption.textContent=isNl()?'Categorie':'Kategoria';
- var select=document.createElement('select');select.className='mobile-sales-filter-select';select.setAttribute('aria-label',isNl()?'Kies categorie':'Wybierz kategorię');
+ var select=document.createElement('select');select.className='mobile-sales-filter-select';select.setAttribute('aria-label',isNl()?'Kies een categorie':'Wybierz kategorię');
  filters.forEach(function(btn){var o=document.createElement('option');o.value=btn.dataset.salesFilter||'all';o.textContent=btn.textContent.trim();if(btn.classList.contains('is-active'))o.selected=true;select.appendChild(o)});
  wrap.appendChild(caption);wrap.appendChild(select);if(group)group.insertAdjacentElement('beforebegin',wrap);
  select.addEventListener('change',function(){var target=filters.find(function(btn){return (btn.dataset.salesFilter||'all')===select.value});if(target)target.click()});
@@ -146,7 +146,7 @@ function initProductVariants(){
    if(qtyInput && isMobile() && !block.querySelector('.mobile-qty-wrap')){
     var qwrap=document.createElement('label');qwrap.className='mobile-qty-wrap';
     var qcaption=document.createElement('span');qcaption.className='mobile-variant-select-caption';qcaption.textContent=isNl()?'Aantal stuks':'Ilość sztuk';
-    qtyInput.setAttribute('aria-label',isNl()?'Vul aantal stuks in':'Wpisz ilość sztuk');
+    qtyInput.setAttribute('aria-label',isNl()?'Vul het aantal stuks in':'Wpisz ilość sztuk');
     qtyInput.setAttribute('inputmode','numeric');
     qwrap.appendChild(qcaption);
     if(label)label.insertAdjacentElement('afterend',qwrap);else block.insertBefore(qwrap,qtyInput);

@@ -7,6 +7,13 @@
     else document.addEventListener("DOMContentLoaded", fn);
   }
 
+  function localizedError(error) {
+    const code = error?.code || "";
+    const labels = {invalid_credentials: "Het e-mailadres of wachtwoord is onjuist.", email_not_confirmed: "Bevestig eerst je e-mailadres.", user_already_exists: "Er bestaat al een account met dit e-mailadres.", weak_password: "Kies een sterker wachtwoord.", over_email_send_rate_limit: "Er zijn te veel e-mails aangevraagd. Probeer het later opnieuw.", over_request_rate_limit: "Te veel verzoeken. Probeer het later opnieuw."};
+    console.warn("Supabase:", error);
+    return labels[code] || "De bewerking is mislukt. Probeer het opnieuw of neem contact op met MJ Reclame.";
+  }
+
   function message(text, isError) {
     const box = document.getElementById("auth-message");
     if (!box) return;
@@ -22,7 +29,7 @@
 
   function client() {
     if (!hasConfig()) {
-      message("Brak konfiguracji Supabase. W pliku supabase-config.js wklej Project URL i anon public key.", true);
+      message("Supabase is niet geconfigureerd. Vul de Project URL en anon public key in supabase-config.js in.", true);
       return null;
     }
     return window.supabase.createClient(window.MJ_SUPABASE_URL, window.MJ_SUPABASE_ANON_KEY);
@@ -37,7 +44,7 @@
   async function requireUser(sb) {
     const user = await getUser(sb);
     if (!user) {
-      message("Inloggen, aby korzystać z panelu twórcy.", true);
+      message("Log in om het makerspaneel te gebruiken.", true);
       return null;
     }
     return user;
@@ -61,7 +68,7 @@
 
       return { ok: response.ok, skipped: false, status: response.status };
     } catch (error) {
-      console.warn("Nie udało się wysłać powiadomienia e-mail:", error);
+      console.warn("De e-mailmelding kon niet worden verzonden:", error);
       return { ok: false, skipped: false, error };
     }
   }
@@ -88,27 +95,27 @@
       .limit(12);
 
     if (error) {
-      box.innerHTML = `<div class="home-gallery-empty"><h3>Wizualizacje produktów</h3><p>Nie udało się teraz załadować wizualizacji. Przejdź do pełnej galerii.</p><a class="creator-mini-link" href="galeria-grafik.html">Otwórz galerię <span>→</span></a></div>`;
+      box.innerHTML = `<div class="home-gallery-empty"><h3>Productvisualisaties</h3><p>De visualisaties konden niet worden geladen. Ga naar de volledige galerie.</p><a class="creator-mini-link" href="galeria-grafik.html">Open de galerie <span>→</span></a></div>`;
       return;
     }
 
-    const items = (data || []).filter(v => v.submissions && v.submissions.status === "goedgekeurd" && v.submissions.type === "grafika");
+    const items = (data || []).filter(v => v.submissions && v.submissions.status === "zaakceptowane" && v.submissions.type === "grafika");
 
     if (items.length === 0) {
-      box.innerHTML = `<div class="home-gallery-empty"><h3>Wizualizacje produktów</h3><p>Po dodaniu wizualizacji przez administratora pojawią się tutaj przykłady produktów.</p><a class="creator-mini-link" href="galeria-grafik.html">Otwórz galerię <span>→</span></a></div>`;
+      box.innerHTML = `<div class="home-gallery-empty"><h3>Productvisualisaties</h3><p>Zodra de beheerder visualisaties toevoegt, verschijnen hier productvoorbeelden.</p><a class="creator-mini-link" href="galeria-grafik.html">Open de galerie <span>→</span></a></div>`;
       return;
     }
 
     let start = 0;
     const labels = {
-      koszulka: "Koszulka",
-      bluza: "Bluza",
-      torba: "Torba",
-      plakat: "Plakat",
-      kubek: "Kubek",
-      naklejka: "Naklejka",
-      okladka_ksiazki: "Okładka książki",
-      inne: "Inne"
+      koszulka: "T-shirt",
+      bluza: "Hoodie",
+      torba: "Tas",
+      plakat: "Poster",
+      kubek: "Mok",
+      naklejka: "Sticker",
+      okladka_ksiazki: "Boekomslag",
+      inne: "Overig"
     };
 
     function esc(value) {
@@ -134,9 +141,9 @@
       box.innerHTML = visible.map(v => {
         const url = sb.storage.from("product-visualizations").getPublicUrl(v.file_path)?.data?.publicUrl || "";
         const graphicUrl = "grafika.html?id=" + encodeURIComponent(v.submission_id);
-        const product = labels[v.product_type] || v.product_type || "Produkt";
+        const product = labels[v.product_type] || v.product_type || "Product";
         const title = v.title || v.submissions?.title || product;
-        return `<article class="home-visualization-card"><a href="${graphicUrl}" aria-label="Zobacz wizualizację ${esc(title)}"><img src="${url}" alt="${esc(title)}" loading="lazy"></a><div><p>${esc(product)}</p><h3>${esc(title)}</h3><small>${esc(v.submissions?.title || "Grafika twórcy")}</small></div></article>`;
+        return `<article class="home-visualization-card"><a href="${graphicUrl}" aria-label="Bekijk de visualisatie ${esc(title)}"><img src="${url}" alt="${esc(title)}" loading="lazy"></a><div><p>${esc(product)}</p><h3>${esc(title)}</h3><small>${esc(v.submissions?.title || "Ontwerp van een maker")}</small></div></article>`;
       }).join("");
     }
 
@@ -158,7 +165,7 @@
         const password = document.getElementById("register-password").value;
         const creatorType = document.getElementById("register-creator-type").value;
         const terms = document.getElementById("register-terms").checked;
-        if (!terms) return message("Zaakceptuj regulamin i politykę prywatności.", true);
+        if (!terms) return message("Ga akkoord met het reglement en het privacybeleid.", true);
 
         const { data, error } = await sb.auth.signUp({
           email,
@@ -168,9 +175,9 @@
             data: { username, creator_type: creatorType }
           }
         });
-        if (error) return message(error.message, true);
+        if (error) return message(localizedError(error), true);
 
-        message("Konto zostało utworzone. Sprawdź skrzynkę e-mail i potwierdź rejestrację.", false);
+        message("Je account is aangemaakt. Controleer je inbox en bevestig je registratie.", false);
       });
     }
 
@@ -181,7 +188,7 @@
         const email = document.getElementById("login-email").value.trim();
         const password = document.getElementById("login-password").value;
         const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) return message(error.message, true);
+        if (error) return message(localizedError(error), true);
         location.href = "panel-tworcy.html";
       });
     }
@@ -194,8 +201,8 @@
         const { error } = await sb.auth.resetPasswordForEmail(email, {
           redirectTo: location.origin + "/login.html"
         });
-        if (error) return message(error.message, true);
-        message("Wysłano wiadomość z linkiem do resetu hasła.", false);
+        if (error) return message(localizedError(error), true);
+        message("Er is een e-mail verzonden met een link om je wachtwoord opnieuw in te stellen.", false);
       });
     }
 
@@ -228,7 +235,7 @@
       (async function loadProfile() {
         const user = await requireUser(sb);
         if (!user) return;
-        document.getElementById("user-status").textContent = "Zalogowano jako: " + user.email;
+        document.getElementById("user-status").textContent = "Ingelogd als: " + user.email;
 
         const { data } = await sb.from("profiles").select("*").eq("id", user.id).single();
         if (data) {
@@ -256,8 +263,8 @@
         };
 
         const { error } = await sb.from("profiles").upsert(payload);
-        if (error) return message(error.message, true);
-        message("Profil został zapisany.", false);
+        if (error) return message(localizedError(error), true);
+        message("Je profiel is opgeslagen.", false);
       });
     }
 
@@ -275,11 +282,11 @@
           category: document.getElementById("text-category").value,
           summary: document.getElementById("text-summary").value.trim(),
           content: document.getElementById("text-content").value.trim(),
-          status: "in afwachting"
+          status: "oczekuje"
         };
 
         const { error } = await sb.from("submissions").insert(payload);
-        if (error) return message(error.message, true);
+        if (error) return message(localizedError(error), true);
 
         const notification = await sendSubmissionNotification("powiadomienie-tekst-do-akceptacji", {
           typ_zgloszenia: "Nowy tekst do akceptacji",
@@ -296,11 +303,11 @@
 
         textForm.reset();
         if (notification.skipped) {
-          message("Tekst został wysłany do sprawdzenia. Administrator otrzyma powiadomienie o nowym zgłoszeniu.", false);
+          message("Je tekst is ter controle ingestuurd. De beheerder ontvangt een melding van de nieuwe inzending.", false);
         } else if (notification.ok) {
-          message("Tekst został wysłany do sprawdzenia. Administrator otrzymał powiadomienie o nowym zgłoszeniu.", false);
+          message("Je tekst is ter controle ingestuurd. De beheerder heeft een melding van de nieuwe inzending ontvangen.", false);
         } else {
-          message("Tekst został zapisany do sprawdzenia, ale powiadomienie e-mail nie zostało wysłane. Sprawdź ustawienia powiadomień.", true);
+          message("Je tekst is opgeslagen voor controle, maar de e-mailmelding is niet verzonden. Controleer de meldingsinstellingen.", true);
         }
       });
     }
@@ -313,14 +320,14 @@
         if (!user) return;
 
         const file = document.getElementById("graphic-file").files[0];
-        if (!file) return message("Dodaj plik graficzny.", true);
+        if (!file) return message("Voeg een grafisch bestand toe.", true);
 
         const title = document.getElementById("graphic-title").value.trim();
         const ext = file.name.split(".").pop();
         const filePath = user.id + "/" + Date.now() + "-" + slugify(title) + "." + ext;
 
         const upload = await sb.storage.from("creator-files").upload(filePath, file, { upsert: false });
-        if (upload.error) return message(upload.error.message, true);
+        if (upload.error) return message(localizedError(upload.error), true);
 
         const payload = {
           user_id: user.id,
@@ -329,11 +336,11 @@
           category: document.getElementById("graphic-category").value,
           summary: document.getElementById("graphic-description").value.trim(),
           file_path: filePath,
-          status: "in afwachting"
+          status: "oczekuje"
         };
 
         const { error } = await sb.from("submissions").insert(payload);
-        if (error) return message(error.message, true);
+        if (error) return message(localizedError(error), true);
 
         const notification = await sendSubmissionNotification("powiadomienie-grafika-do-akceptacji", {
           typ_zgloszenia: "Nowa grafika do sprawdzenia",
@@ -350,11 +357,11 @@
 
         graphicForm.reset();
         if (notification.skipped) {
-          message("Grafika została wysłana do sprawdzenia. Administrator otrzyma powiadomienie o nowym zgłoszeniu.", false);
+          message("Je ontwerp is ter controle ingestuurd. De beheerder ontvangt een melding van de nieuwe inzending.", false);
         } else if (notification.ok) {
-          message("Grafika została wysłana do sprawdzenia. Administrator otrzymał powiadomienie o nowym zgłoszeniu.", false);
+          message("Je ontwerp is ter controle ingestuurd. De beheerder heeft een melding van de nieuwe inzending ontvangen.", false);
         } else {
-          message("Grafika została zapisana do sprawdzenia, ale powiadomienie e-mail nie zostało wysłane. Sprawdź ustawienia powiadomień.", true);
+          message("Je ontwerp is opgeslagen voor controle, maar de e-mailmelding is niet verzonden. Controleer de meldingsinstellingen.", true);
         }
       });
     }
@@ -368,8 +375,8 @@
     if (!content) {
       return `
         <div class="admin-text-preview empty">
-          <strong>Treść tekstu</strong>
-          <p>Brak treści w zgłoszeniu.</p>
+          <strong>Tekstinhoud</strong>
+          <p>Deze inzending bevat geen tekst.</p>
         </div>
       `;
     }
@@ -384,7 +391,7 @@
 
     return `
       <details class="admin-text-preview" open>
-        <summary>Pełna treść tekstu do sprawdzenia</summary>
+        <summary>Volledige tekst ter controle</summary>
         <div class="admin-text-content">
           ${paragraphs}
         </div>
@@ -399,7 +406,7 @@
     const short = content.length > 700 ? content.slice(0, 700) + "…" : content;
     return `
       <details class="admin-text-preview author-preview">
-        <summary>Podgląd przesłanej treści</summary>
+        <summary>Voorbeeld van de ingezonden tekst</summary>
         <div class="admin-text-content">
           <p>${escapeHtml(short)}</p>
         </div>
@@ -411,35 +418,35 @@
   function authorPublicationControls(item) {
     if (!item || item.type !== "tekst") return "";
 
-    if (item.status === "goedgekeurd") {
+    if (item.status === "zaakceptowane") {
       return `
         <div class="author-publication-box">
-          <strong>Tekst zaakceptowany.</strong>
-          <p>Możesz opublikować go w czytniku MJ Reclame. Przed publikacją potwierdzisz oświadczenia autorskie, regulamin i politykę prywatności.</p>
+          <strong>Tekst goedgekeurd.</strong>
+          <p>Je kunt de tekst in de e-booklezer van MJ Reclame publiceren. Vóór publicatie bevestig je de auteursverklaringen, het reglement en het privacybeleid.</p>
           <div class="submission-actions">
-            <button class="publish-reader" type="button" data-author-publish="${item.id}" data-title="${escapeHtml(item.title)}">Opublikuj w czytniku</button>
+            <button class="publish-reader" type="button" data-author-publish="${item.id}" data-title="${escapeHtml(item.title)}">Publiceer in de e-booklezer</button>
           </div>
         </div>
       `;
     }
 
-    if (item.status === "gepubliceerd") {
+    if (item.status === "opublikowane") {
       return `
         <div class="author-publication-box">
-          <strong>Tekst jest opublikowany w czytniku.</strong>
-          <p>Możesz otworzyć go tak, jak zobaczą go osoby odwiedzające stronę.</p>
+          <strong>De tekst is gepubliceerd in de e-booklezer.</strong>
+          <p>Je kunt de tekst openen zoals bezoekers van de website deze zien.</p>
           <div class="submission-actions">
-            <a class="creator-mini-link" href="czytnik.html?id=${encodeURIComponent(item.id)}">Otwórz w czytniku <span>→</span></a>
+            <a class="creator-mini-link" href="czytnik.html?id=${encodeURIComponent(item.id)}">Open in de e-booklezer <span>→</span></a>
           </div>
         </div>
       `;
     }
 
-    if (item.status === "verborgen") {
+    if (item.status === "ukryte") {
       return `
         <div class="author-publication-box">
-          <strong>Tekst został ukryty.</strong>
-          <p>Nie jest obecnie widoczny w czytniku. Skontaktuj się z MJ Reclame, jeżeli chcesz wyjaśnić powód ukrycia.</p>
+          <strong>De tekst is verborgen.</strong>
+          <p>De tekst is momenteel niet zichtbaar in de e-booklezer. Neem contact op met MJ Reclame als je wilt weten waarom.</p>
         </div>
       `;
     }
@@ -456,50 +463,50 @@
         <div class="publish-modal" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
           <div class="publish-modal-header">
             <div>
-              <h2 id="publish-modal-title">Zanim opublikujesz tekst</h2>
-              <p id="publish-modal-subtitle">Potwierdź, że możesz publicznie udostępnić ten tekst w czytniku MJ Reclame.</p>
+              <h2 id="publish-modal-title">Voordat je de tekst publiceert</h2>
+              <p id="publish-modal-subtitle">Bevestig dat je deze tekst openbaar mag maken in de e-booklezer van MJ Reclame.</p>
             </div>
-            <button class="publish-modal-close" type="button" data-close-publish-modal aria-label="Zamknij">×</button>
+            <button class="publish-modal-close" type="button" data-close-publish-modal aria-label="Sluiten">×</button>
           </div>
           <form class="publish-modal-body" id="author-publish-form">
             <input type="hidden" id="publish-submission-id">
             <div class="publish-warning">
-              Publikacja oznacza, że tekst będzie widoczny publicznie w czytniku MJ Reclame wraz z tytułem, kategorią, opisem i podpisem autora lub nazwą profilu.
+              Publicatie betekent dat de tekst openbaar zichtbaar wordt in de e-booklezer van MJ Reclame, samen met de titel, categorie, beschrijving en auteursnaam of profielnaam.
             </div>
 
             <label class="check">
               <input type="checkbox" required>
-              <span>Oświadczam, że jestem autorem tekstu albo posiadam prawa niezbędne do jego publicznej publikacji.</span>
+              <span>Ik verklaar dat ik de auteur van de tekst ben of over de rechten beschik die nodig zijn voor openbare publicatie.</span>
             </label>
 
             <label class="check">
               <input type="checkbox" required>
-              <span>Oświadczam, że tekst nie narusza praw autorskich, dóbr osobistych, prywatności, wizerunku ani innych praw osób trzecich.</span>
+              <span>Ik verklaar dat de tekst geen inbreuk maakt op auteursrechten, persoonlijkheidsrechten, privacy, portretrechten of andere rechten van derden.</span>
             </label>
 
             <label class="check">
               <input type="checkbox" required>
-              <span>Oświadczam, że tekst nie zawiera treści bezprawnych, nawołujących do przemocy, nienawiści, zniesławiających ani innych treści zakazanych.</span>
+              <span>Ik verklaar dat de tekst geen onrechtmatige, tot geweld of haat aanzettende, lasterlijke of andere verboden inhoud bevat.</span>
             </label>
 
             <label class="check">
               <input type="checkbox" required>
-              <span>Wyrażam zgodę na publiczną publikację tekstu w czytniku online MJ Reclame.</span>
+              <span>Ik geef toestemming voor openbare publicatie van de tekst in de online e-booklezer van MJ Reclame.</span>
             </label>
 
             <label class="check">
               <input type="checkbox" required>
-              <span>Przyjmuję do wiadomości, że ponoszę odpowiedzialność za treść tekstu oraz za posiadanie praw do jego publikacji.</span>
+              <span>Ik erken dat ik verantwoordelijk ben voor de inhoud van de tekst en voor het bezit van de publicatierechten.</span>
             </label>
 
             <label class="check">
               <input type="checkbox" required>
-              <span>Accepterenę <a href="regulamin-strefy-tworcow.html" target="_blank" rel="noopener">Regulamin Strefy Twórców</a> i zapoznałem się z <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Polityką prywatności</a>.</span>
+              <span>Ik ga akkoord met het <a href="regulamin-strefy-tworcow.html" target="_blank" rel="noopener">reglement van de Makerszone</a> en heb kennisgenomen van het <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">privacybeleid</a>.</span>
             </label>
 
             <div class="publish-modal-actions">
-              <button class="confirm-publish" type="submit">Publicerenę tekst w czytniku</button>
-              <button class="cancel-publish" type="button" data-close-publish-modal>Jeszcze nie publikuję</button>
+              <button class="confirm-publish" type="submit">Ik publiceer de tekst in de e-booklezer</button>
+              <button class="cancel-publish" type="button" data-close-publish-modal>Nog niet publiceren</button>
             </div>
           </form>
         </div>
@@ -531,9 +538,9 @@
           .eq("user_id", user.id)
           .order("created_at", { ascending: false });
 
-        if (error) return message(error.message, true);
+        if (error) return message(localizedError(error), true);
         if (!data || data.length === 0) {
-          myList.innerHTML = "<p>Nie masz jeszcze przesłanych prac.</p>";
+          myList.innerHTML = "<p>Je hebt nog geen werk ingezonden.</p>";
           return;
         }
         const rows = await Promise.all(data.map(async item => {
@@ -542,8 +549,8 @@
             <article class="submission-item">
               <h3>${escapeHtml(item.title)}</h3>
               <div class="submission-meta">
-                <span>${item.type === "tekst" ? "Tekst" : "Grafika"}</span>
-                <span>${escapeHtml(item.category || "")}</span>
+                <span>${item.type === "tekst" ? "Tekst" : "Grafisch ontwerp"}</span>
+                <span>${escapeHtml(categoryLabel(item.category))}</span>
                 <span class="status-badge">${statusLabel(item.status)}</span>
               </div>
               <p>${escapeHtml(item.summary || "").slice(0, 260)}</p>
@@ -562,7 +569,7 @@
           const modal = ensurePublishModal();
           document.getElementById("publish-submission-id").value = btn.dataset.authorPublish;
           const subtitle = document.getElementById("publish-modal-subtitle");
-          if (subtitle) subtitle.textContent = "Tekst: " + (btn.dataset.title || "wybrany tekst");
+          if (subtitle) subtitle.textContent = "Tekst: " + (btn.dataset.title || "geselecteerde tekst");
           modal.hidden = false;
 
           const form = document.getElementById("author-publish-form");
@@ -579,32 +586,32 @@
             const now = new Date().toISOString();
 
             const { data: publishedRow, error } = await sb.from("submissions").update({
-              status: "gepubliceerd",
+              status: "opublikowane",
               published_at: now,
               published_by_author_at: now,
               author_publication_confirmed: true,
               author_declaration_version: MJ_PUBLICATION_DECLARATION_VERSION,
               privacy_policy_accepted_at: now,
               terms_accepted_at: now,
-              publication_note: "Auteur potwierdził publikację tekstu w czytniku MJ Reclame oraz zaakceptował wymagane oświadczenia."
+              publication_note: "De auteur heeft publicatie in de e-booklezer van MJ Reclame bevestigd en is akkoord gegaan met de vereiste verklaringen."
             })
             .eq("id", id)
             .eq("user_id", currentUser.id)
             .eq("type", "tekst")
-            .eq("status", "goedgekeurd")
+            .eq("status", "zaakceptowane")
             .select("id,status")
             .maybeSingle();
 
             if (error) {
-              return message("Nie udało się opublikować tekstu. Najpierw uruchom w Supabase plik: SUPABASE_SQL_CZYTNIK_POPRAWKA_2026-07-15_2.sql. Szczegóły: " + error.message, true);
+              return message("De tekst kon niet worden gepubliceerd. Neem contact op met MJ Reclame. Technische details: " + error.message, true);
             }
 
             if (!publishedRow) {
-              return message("Nie udało się opublikować tekstu. Tekst może nie mieć statusu „goedgekeurd” albo konto nie ma uprawnień do tej pracy. Odśwież stronę i sprawdź status w „Mijn werken”.", true);
+              return message("De tekst kon niet worden gepubliceerd. Mogelijk is de tekst nog niet goedgekeurd of heeft je account geen toegang tot dit werk. Vernieuw de pagina en controleer de status onder ‘Mijn werk’.", true);
             }
 
             modal.hidden = true;
-            message("Tekst został opublikowany w czytniku.", false);
+            message("Je tekst is gepubliceerd in de e-booklezer.", false);
             setTimeout(() => location.href = "czytnik.html?id=" + encodeURIComponent(id), 700);
           });
         });
@@ -619,7 +626,7 @@
 
         const { data: profile } = await sb.from("profiles").select("role").eq("id", user.id).single();
         if (!profile || profile.role !== "admin") {
-          adminList.innerHTML = "<p>Brak uprawnień administratora.</p>";
+          adminList.innerHTML = "<p>Je hebt geen beheerdersrechten.</p>";
           return;
         }
 
@@ -627,7 +634,7 @@
           .select("*, profiles(username,email)")
           .order("created_at", { ascending: false });
 
-        if (error) return message(error.message, true);
+        if (error) return message(localizedError(error), true);
         if (!data || data.length === 0) {
           adminList.innerHTML = "<p>Geen inzendingen.</p>";
           return;
@@ -639,18 +646,18 @@
             <article class="submission-item" data-id="${item.id}">
               <h3>${escapeHtml(item.title)}</h3>
               <div class="submission-meta">
-                <span>${item.type === "tekst" ? "Tekst" : "Grafika"}</span>
-                <span>${escapeHtml(item.category || "")}</span>
+                <span>${item.type === "tekst" ? "Tekst" : "Grafisch ontwerp"}</span>
+                <span>${escapeHtml(categoryLabel(item.category))}</span>
                 <span>${escapeHtml(item.profiles?.username || item.profiles?.email || "")}</span>
                 <span class="status-badge">${statusLabel(item.status)}</span>
               </div>
-              <p><strong>Krótki opis:</strong> ${escapeHtml(item.summary || "").slice(0, 600)}</p>
+              <p><strong>Korte beschrijving:</strong> ${escapeHtml(item.summary || "").slice(0, 600)}</p>
               ${textContentPreviewHtml(item)}
               ${preview}
               <div class="submission-actions">
-                ${item.status !== "gepubliceerd" && item.status !== "verborgen" ? `<button data-action="goedgekeurd" data-id="${item.id}">Accepteren</button>` : ""}
-                ${item.status !== "gepubliceerd" ? `<button class="reject" data-action="afgewezen" data-id="${item.id}">Afwijzen</button>` : ""}
-                ${item.type === "tekst" && item.status === "gepubliceerd" ? `<button class="hide-reader" data-action="verborgen" data-id="${item.id}">Verbergen z czytnika</button>` : ""}
+                ${item.status !== "opublikowane" && item.status !== "ukryte" ? `<button data-action="zaakceptowane" data-id="${item.id}">Goedkeuren</button>` : ""}
+                ${item.status !== "opublikowane" ? `<button class="reject" data-action="odrzucone" data-id="${item.id}">Afwijzen</button>` : ""}
+                ${item.type === "tekst" && item.status === "opublikowane" ? `<button class="hide-reader" data-action="ukryte" data-id="${item.id}">Verberg in de e-booklezer</button>` : ""}
               </div>
             </article>
           `;
@@ -665,8 +672,8 @@
             reviewed_at: new Date().toISOString(),
             reviewed_by: user.id
           }).eq("id", btn.dataset.id);
-          if (error) return message(error.message, true);
-          message("Status zgłoszenia został zmieniony.", false);
+          if (error) return message(localizedError(error), true);
+          message("De status van de inzending is gewijzigd.", false);
           setTimeout(() => location.reload(), 600);
         });
       })();
@@ -678,7 +685,7 @@
     if (!item || !item.file_path) return "";
     const { data, error } = await sb.storage.from("creator-files").createSignedUrl(item.file_path, 3600);
     if (error || !data || !data.signedUrl) {
-      return `<div class="submission-file-preview missing-file">Plik dodany, ale nie udało się wygenerować podglądu.</div>`;
+      return `<div class="submission-file-preview missing-file">Het bestand is toegevoegd, maar er kon geen voorbeeld worden gemaakt.</div>`;
     }
     const url = data.signedUrl;
     const lower = String(item.file_path).toLowerCase();
@@ -687,25 +694,30 @@
       return `
         <div class="submission-file-preview">
           <a href="${url}" target="_blank" rel="noopener">
-            <img src="${url}" alt="${escapeHtml(item.title || "Grafika")}" loading="lazy">
+            <img src="${url}" alt="${escapeHtml(item.title || "Grafisch ontwerp")}" loading="lazy">
           </a>
-          <a class="file-open-link" href="${url}" target="_blank" rel="noopener">Otwórz grafikę w nowym oknie</a>
+          <a class="file-open-link" href="${url}" target="_blank" rel="noopener">Open het ontwerp in een nieuw venster</a>
         </div>
       `;
     }
     return `
       <div class="submission-file-preview file-link-only">
-        <a class="file-open-link" href="${url}" target="_blank" rel="noopener">Otwórz przesłany plik</a>
+        <a class="file-open-link" href="${url}" target="_blank" rel="noopener">Open het ingezonden bestand</a>
       </div>
     `;
   }
 
+  function categoryLabel(value) {
+    const labels = {opowiadanie: "Verhaal", fragment_ksiazki: "Boekfragment", poezja: "Poëzie", esej: "Essay", inne: "Overig", tekst: "Tekst", grafika: "Grafisch ontwerp", ilustracja: "Illustratie", okladka: "Boekomslag", plakat: "Poster", nadruk: "Ontwerp voor bedrukking", logo: "Logo / beeldmerk"};
+    return labels[value] || value || "";
+  }
+
   function statusLabel(status) {
-    if (status === "goedgekeurd") return "goedgekeurd — czeka na decyzję autora";
-    if (status === "gepubliceerd") return "gepubliceerd w czytniku";
-    if (status === "verborgen") return "verborgen";
-    if (status === "afgewezen") return "afgewezen";
-    return "in afwachting";
+    if (status === "zaakceptowane") return "Goedgekeurd — wacht op de beslissing van de auteur";
+    if (status === "opublikowane") return "Gepubliceerd in de e-booklezer";
+    if (status === "ukryte") return "Verborgen";
+    if (status === "odrzucone") return "Afgewezen";
+    return "In afwachting";
   }
 
   function escapeHtml(str) {
@@ -728,19 +740,19 @@
     return result;
   }
 
-  function productTypeLabel(value){const labels={koszulka:"Koszulka",bluza:"Bluza",torba:"Torba",plakat:"Plakat",kubek:"Kubek",naklejka:"Naklejka",okladka_ksiazki:"Okładka książki",inne:"Inne"};return labels[value]||value||"Produkt";}
+  function productTypeLabel(value){const labels={koszulka:"T-shirt",bluza:"Hoodie",torba:"Tas",plakat:"Poster",kubek:"Mok",naklejka:"Sticker",okladka_ksiazki:"Boekomslag",inne:"Overig"};return labels[value]||value||"Product";}
   async function filePreviewUrl(sb,item){if(!item||!item.file_path)return "";const {data,error}=await sb.storage.from("creator-files").createSignedUrl(item.file_path,3600);if(error||!data||!data.signedUrl)return "";return data.signedUrl;}
-  async function loadAcceptedGraphicsForSelect(sb){const select=document.getElementById("visualization-submission");if(!select)return;const {data,error}=await sb.from("submissions").select("id,title,category").eq("type","grafika").eq("status","goedgekeurd").order("created_at",{ascending:false});if(error){select.innerHTML='<option value="">Nie udało się załadować grafik</option>';return;}if(!data||data.length===0){select.innerHTML='<option value="">Brak zaakceptowanych grafik</option>';return;}select.innerHTML='<option value="">Wybierz zaakceptowaną grafikę</option>'+data.map(i=>`<option value="${i.id}">${escapeHtml(i.title)} (${escapeHtml(i.category||"grafika")})</option>`).join("");}
-  async function loadAdminVisualizations(sb){const list=document.getElementById("admin-product-visualizations");if(!list)return;const {data,error}=await sb.from("product_visualizations").select("*, submissions(title)").order("created_at",{ascending:false});if(error){list.innerHTML="<p>Nie udało się załadować wizualizacji.</p>";return;}if(!data||data.length===0){list.innerHTML="<p>Nie dodano jeszcze żadnych wizualizacji produktów.</p>";return;}list.innerHTML=data.map(v=>{const pub=sb.storage.from("product-visualizations").getPublicUrl(v.file_path);const url=pub?.data?.publicUrl||"";return `<article class="submission-item"><h3>${escapeHtml(v.title||productTypeLabel(v.product_type))}</h3><div class="submission-meta"><span>${productTypeLabel(v.product_type)}</span><span>${escapeHtml(v.submissions?.title||"")}</span><span class="status-badge">${v.is_public?"publiczne":"verborgen"}</span></div><p>${escapeHtml(v.description||"")}</p><div class="submission-file-preview"><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${escapeHtml(v.title||productTypeLabel(v.product_type))}" loading="lazy"></a></div></article>`}).join("");}
+  async function loadAcceptedGraphicsForSelect(sb){const select=document.getElementById("visualization-submission");if(!select)return;const {data,error}=await sb.from("submissions").select("id,title,category").eq("type","grafika").eq("status","zaakceptowane").order("created_at",{ascending:false});if(error){select.innerHTML='<option value="">De ontwerpen konden niet worden geladen</option>';return;}if(!data||data.length===0){select.innerHTML='<option value="">Geen goedgekeurde ontwerpen</option>';return;}select.innerHTML='<option value="">Kies een goedgekeurd ontwerp</option>'+data.map(i=>`<option value="${i.id}">${escapeHtml(i.title)} (${escapeHtml(categoryLabel(i.category||"grafika"))})</option>`).join("");}
+  async function loadAdminVisualizations(sb){const list=document.getElementById("admin-product-visualizations");if(!list)return;const {data,error}=await sb.from("product_visualizations").select("*, submissions(title)").order("created_at",{ascending:false});if(error){list.innerHTML="<p>De visualisaties konden niet worden geladen.</p>";return;}if(!data||data.length===0){list.innerHTML="<p>Er zijn nog geen productvisualisaties toegevoegd.</p>";return;}list.innerHTML=data.map(v=>{const pub=sb.storage.from("product-visualizations").getPublicUrl(v.file_path);const url=pub?.data?.publicUrl||"";return `<article class="submission-item"><h3>${escapeHtml(v.title||productTypeLabel(v.product_type))}</h3><div class="submission-meta"><span>${productTypeLabel(v.product_type)}</span><span>${escapeHtml(v.submissions?.title||"")}</span><span class="status-badge">${v.is_public?"Openbaar":"Verborgen"}</span></div><p>${escapeHtml(v.description||"")}</p><div class="submission-file-preview"><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${escapeHtml(v.title||productTypeLabel(v.product_type))}" loading="lazy"></a></div></article>`}).join("");}
 
   ready(function(){
     const sb=client();
     const gallery=document.getElementById("public-graphics-gallery");
-    if(gallery&&sb){(async()=>{const {data,error}=await sb.from("submissions").select("*, profiles(username)").eq("type","grafika").eq("status","goedgekeurd").order("created_at",{ascending:false});if(error){gallery.innerHTML="<p>Nie udało się załadować galerii.</p>";return;}if(!data||data.length===0){gallery.innerHTML="<p>Brak zaakceptowanych grafik do wyświetlenia.</p>";return;}const rows=await Promise.all(data.map(async item=>{const preview=await filePreviewUrl(sb,item);return `<article class="public-graphic-card"><a href="grafika.html?id=${item.id}" class="public-graphic-image">${preview?`<img src="${preview}" alt="${escapeHtml(item.title)}" loading="lazy">`:`<div class="placeholder-image">Grafika</div>`}</a><div class="public-graphic-body"><p class="panel-kicker">${escapeHtml(item.category||"grafika")}</p><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary||"").slice(0,170)}</p><small>Auteur: ${escapeHtml(item.profiles?.username||"Twórca MJ Reclame")}</small><a class="creator-mini-link" href="grafika.html?id=${item.id}">Zobacz wizualizacje <span>→</span></a></div></article>`}));gallery.innerHTML=rows.join("");})();}
+    if(gallery&&sb){(async()=>{const {data,error}=await sb.from("submissions").select("*, profiles(username)").eq("type","grafika").eq("status","zaakceptowane").order("created_at",{ascending:false});if(error){gallery.innerHTML="<p>De galerie kon niet worden geladen.</p>";return;}if(!data||data.length===0){gallery.innerHTML="<p>Er zijn geen goedgekeurde ontwerpen om te tonen.</p>";return;}const rows=await Promise.all(data.map(async item=>{const preview=await filePreviewUrl(sb,item);return `<article class="public-graphic-card"><a href="grafika.html?id=${item.id}" class="public-graphic-image">${preview?`<img src="${preview}" alt="${escapeHtml(item.title)}" loading="lazy">`:`<div class="placeholder-image">Grafisch ontwerp</div>`}</a><div class="public-graphic-body"><p class="panel-kicker">${escapeHtml(categoryLabel(item.category||"grafika"))}</p><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary||"").slice(0,170)}</p><small>Auteur: ${escapeHtml(item.profiles?.username||"Maker bij MJ Reclame")}</small><a class="creator-mini-link" href="grafika.html?id=${item.id}">Bekijk de visualisaties <span>→</span></a></div></article>`}));gallery.innerHTML=rows.join("");})();}
     const detail=document.getElementById("graphic-detail");
-    if(detail&&sb){(async()=>{const id=new URLSearchParams(location.search).get("id");if(!id){detail.innerHTML="<p>Nie wskazano grafiki.</p>";return;}const {data:item,error}=await sb.from("submissions").select("*, profiles(username)").eq("id",id).eq("type","grafika").eq("status","goedgekeurd").single();if(error||!item){detail.innerHTML="<p>Nie znaleziono grafiki albo nie jest ona publicznie dostępna.</p>";return;}const original=await filePreviewUrl(sb,item);const {data:vis}=await sb.from("product_visualizations").select("*").eq("submission_id",id).eq("is_public",true).order("display_order",{ascending:true}).order("created_at",{ascending:false});const cards=(vis||[]).map(v=>{const pub=sb.storage.from("product-visualizations").getPublicUrl(v.file_path);const url=pub?.data?.publicUrl||"";return `<article class="product-visual-card"><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${escapeHtml(v.title||productTypeLabel(v.product_type))}" loading="lazy"></a><div><p class="panel-kicker">${productTypeLabel(v.product_type)}</p><h3>${escapeHtml(v.title||productTypeLabel(v.product_type))}</h3><p>${escapeHtml(v.description||"")}</p></div></article>`}).join("");detail.innerHTML=`<div class="graphic-detail-main"><div class="graphic-original">${original?`<img src="${original}" alt="${escapeHtml(item.title)}">`:""}</div><div class="graphic-detail-copy"><p class="panel-kicker">${escapeHtml(item.category||"grafika")}</p><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.summary||"")}</p><p><strong>Auteur:</strong> ${escapeHtml(item.profiles?.username||"Twórca MJ Reclame")}</p></div></div><div class="section-title-line product-title-line"><p class="panel-kicker">Wizualizacje</p><h2>Grafika na produktach</h2></div><div class="product-visual-grid">${cards||"<p>Administrator nie dodał jeszcze wizualizacji produktów dla tej grafiki.</p>"}</div>`;})();}
+    if(detail&&sb){(async()=>{const id=new URLSearchParams(location.search).get("id");if(!id){detail.innerHTML="<p>Er is geen ontwerp geselecteerd.</p>";return;}const {data:item,error}=await sb.from("submissions").select("*, profiles(username)").eq("id",id).eq("type","grafika").eq("status","zaakceptowane").single();if(error||!item){detail.innerHTML="<p>Het ontwerp is niet gevonden of is niet openbaar beschikbaar.</p>";return;}const original=await filePreviewUrl(sb,item);const {data:vis}=await sb.from("product_visualizations").select("*").eq("submission_id",id).eq("is_public",true).order("display_order",{ascending:true}).order("created_at",{ascending:false});const cards=(vis||[]).map(v=>{const pub=sb.storage.from("product-visualizations").getPublicUrl(v.file_path);const url=pub?.data?.publicUrl||"";return `<article class="product-visual-card"><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${escapeHtml(v.title||productTypeLabel(v.product_type))}" loading="lazy"></a><div><p class="panel-kicker">${productTypeLabel(v.product_type)}</p><h3>${escapeHtml(v.title||productTypeLabel(v.product_type))}</h3><p>${escapeHtml(v.description||"")}</p></div></article>`}).join("");detail.innerHTML=`<div class="graphic-detail-main"><div class="graphic-original">${original?`<img src="${original}" alt="${escapeHtml(item.title)}">`:""}</div><div class="graphic-detail-copy"><p class="panel-kicker">${escapeHtml(categoryLabel(item.category||"grafika"))}</p><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.summary||"")}</p><p><strong>Auteur:</strong> ${escapeHtml(item.profiles?.username||"Maker bij MJ Reclame")}</p></div></div><div class="section-title-line product-title-line"><p class="panel-kicker">Visualisaties</p><h2>Ontwerp op producten</h2></div><div class="product-visual-grid">${cards||"<p>De beheerder heeft nog geen productvisualisaties voor dit ontwerp toegevoegd.</p>"}</div>`;})();}
     const vf=document.getElementById("product-visualization-form");
-    if(vf&&sb){(async()=>{const user=await requireUser(sb);if(!user)return;const {data:profile}=await sb.from("profiles").select("role").eq("id",user.id).single();if(!profile||profile.role!=="admin"){message("Brak uprawnień administratora.",true);vf.style.display="none";return;}await loadAcceptedGraphicsForSelect(sb);await loadAdminVisualizations(sb);vf.addEventListener("submit",async e=>{e.preventDefault();const submissionId=document.getElementById("visualization-submission").value;const productType=document.getElementById("visualization-product-type").value;const title=document.getElementById("visualization-title").value.trim();const description=document.getElementById("visualization-description").value.trim();const order=Number(document.getElementById("visualization-order").value||0);const isPublic=document.getElementById("visualization-public").checked;const file=document.getElementById("visualization-file").files[0];if(!submissionId||!productType||!file)return message("Wybierz grafikę, produkt i plik wizualizacji.",true);const ext=file.name.split(".").pop();const path=submissionId+"/"+Date.now()+"-"+slugify(productType)+"."+ext;const upload=await sb.storage.from("product-visualizations").upload(path,file,{upsert:false});if(upload.error)return message(upload.error.message,true);const {error}=await sb.from("product_visualizations").insert({submission_id:submissionId,product_type:productType,title,description,file_path:path,is_public:isPublic,display_order:order,created_by:user.id});if(error)return message(error.message,true);vf.reset();document.getElementById("visualization-public").checked=true;document.getElementById("visualization-order").value=0;message("Wizualizacja została dodana.",false);await loadAdminVisualizations(sb);});})();}
+    if(vf&&sb){(async()=>{const user=await requireUser(sb);if(!user)return;const {data:profile}=await sb.from("profiles").select("role").eq("id",user.id).single();if(!profile||profile.role!=="admin"){message("Je hebt geen beheerdersrechten.",true);vf.style.display="none";return;}await loadAcceptedGraphicsForSelect(sb);await loadAdminVisualizations(sb);vf.addEventListener("submit",async e=>{e.preventDefault();const submissionId=document.getElementById("visualization-submission").value;const productType=document.getElementById("visualization-product-type").value;const title=document.getElementById("visualization-title").value.trim();const description=document.getElementById("visualization-description").value.trim();const order=Number(document.getElementById("visualization-order").value||0);const isPublic=document.getElementById("visualization-public").checked;const file=document.getElementById("visualization-file").files[0];if(!submissionId||!productType||!file)return message("Kies een ontwerp, product en visualisatiebestand.",true);const ext=file.name.split(".").pop();const path=submissionId+"/"+Date.now()+"-"+slugify(productType)+"."+ext;const upload=await sb.storage.from("product-visualizations").upload(path,file,{upsert:false});if(upload.error)return message(localizedError(upload.error),true);const {error}=await sb.from("product_visualizations").insert({submission_id:submissionId,product_type:productType,title,description,file_path:path,is_public:isPublic,display_order:order,created_by:user.id});if(error)return message(localizedError(error),true);vf.reset();document.getElementById("visualization-public").checked=true;document.getElementById("visualization-order").value=0;message("De visualisatie is toegevoegd.",false);await loadAdminVisualizations(sb);});})();}
   });
 
 })();

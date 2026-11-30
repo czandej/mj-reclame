@@ -450,9 +450,10 @@ export async function handler(event) {
     return { statusCode: 405, headers: { "Allow": "POST" }, body: "Method not allowed" };
   }
 
+  let lang = "pl";
   try {
     const { fields, files } = parseRequest(event);
-    const lang = detectLang(fields);
+    lang = detectLang(fields);
     const L = labels(lang);
 
     const customerEmail = sanitizeHeader(getField(fields, ["email"]));
@@ -502,7 +503,7 @@ export async function handler(event) {
     return {
       statusCode: 500,
       headers: { "Content-Type": "text/plain; charset=utf-8" },
-      body: "Nie udało się wysłać formularza: " + error.message,
+      body: lang === "nl" ? "Het formulier kon niet worden verzonden. Probeer het opnieuw of neem contact op met MJ Reclame." : "Nie udało się wysłać formularza: " + error.message,
     };
   }
 }

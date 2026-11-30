@@ -25,7 +25,7 @@
         ];
         items.forEach((item, index) => {
           lines.push(`${index + 1}. ${item.name || ""}`);
-          lines.push(`   Kod: ${item.code || ""}`);
+          lines.push(`   ${isNl ? "Code" : "Kod"}: ${item.code || ""}`);
           lines.push(`   ${isNl ? "Maat" : "Rozmiar"}: ${item.size || ""}`);
           lines.push(`   ${isNl ? "Kleur" : "Kolor"}: ${item.color || ""}`);
           lines.push(`   ${isNl ? "Aantal" : "Ilość"}: ${item.qty || ""}`);

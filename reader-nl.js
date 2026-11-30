@@ -1,160 +1,160 @@
 const DEMO_BOOKS = [
   {
     id: "sila-konsekwencji",
-    title: "Siła konsekwencji",
+    title: "De kracht van consequent handelen",
     author: "MJ Reclame",
-    category: "Rozwój / biznes",
-    description: "Wejdź w krótki tekst o konsekwencji, budowaniu marki i spokojnej pracy nad własną twórczością.",
+    category: "Ontwikkeling / ondernemen",
+    description: "Lees een korte tekst over consequent handelen, een merk opbouwen en in alle rust werken aan je eigen creativiteit.",
     cover: "linear-gradient(145deg, #132113, #060706 55%, #4b9e00)",
     chapters: [
       {
-        title: "Twoja marka to Ty",
+        title: "Jij bent je merk",
         content: [
-          "Marka nie zaczyna się od logo. Zaczyna się od decyzji, że to, co robisz, ma być rozpoznawalne, spójne i uczciwe wobec odbiorcy.",
-          "Każdy projekt, tekst, grafika i rozmowa z klientem budują obraz firmy. Nie trzeba robić wielkich rzeczy naraz. Wystarczy robić małe rzeczy konsekwentnie.",
-          "Właśnie dlatego Strefa Twórców ma być miejscem, w którym autor i grafik pokazują nie tylko efekt końcowy, ale także charakter swojej pracy.",
-          "Nie potrzebujesz hałasu. Potrzebujesz jasnego układu, dobrego rytmu i poczucia, że tekst prowadzi Cię dalej.",
-          "Gdy czyta się wygodnie, łatwiej zostać z tekstem do ostatniej strony."
+          "Een merk begint niet bij een logo. Het begint bij de beslissing dat wat je doet herkenbaar, samenhangend en eerlijk tegenover je publiek moet zijn.",
+          "Elk ontwerp, elke tekst, elk beeld en elk gesprek met een klant draagt bij aan het beeld van je bedrijf. Je hoeft niet alles tegelijk te doen. Kleine dingen consequent doen is genoeg.",
+          "Daarom moet de Makerszone een plek zijn waar auteurs en ontwerpers niet alleen het eindresultaat, maar ook het karakter van hun werk laten zien.",
+          "Je hebt geen lawaai nodig. Je hebt een heldere indeling, een goed ritme en het gevoel nodig dat de tekst je verder brengt.",
+          "Als lezen prettig is, blijf je gemakkelijker bij een tekst tot de laatste pagina."
         ]
       },
       {
-        title: "Opowiedz swoją historię",
+        title: "Vertel je verhaal",
         content: [
-          "Łatwiej zapamiętasz człowieka niż samą nazwę. Łatwiej też zaufasz projektowi, gdy widzisz za nim twórcę, doświadczenie i sposób myślenia.",
-          "Historia nie musi być patetyczna. Może być prosta: skąd pomysł, dlaczego powstał tekst, co znaczy grafika i do kogo ma trafić.",
-          "Dobry czytnik nie przeszkadza w tej historii. Ma dać ciszę, wygodę i porządek.",
-          "W praktyce oznacza to czytelną kolumnę, wyraźny tytuł, wygodne przyciski i prosty powrót do miejsca, w którym skończyłeś.",
-          "To jest fundament. Dopiero później można dodać komentarze, oceny, statystyki i całą społeczność wokół tekstów."
+          "Je onthoudt een mens gemakkelijker dan alleen een naam. Je vertrouwt een ontwerp ook sneller als je de maker, de ervaring en de manier van denken erachter ziet.",
+          "Een verhaal hoeft niet plechtig te zijn. Het kan eenvoudig zijn: waar het idee vandaan komt, waarom de tekst is geschreven, wat het ontwerp betekent en voor wie het bedoeld is.",
+          "Een goede e-booklezer staat het verhaal niet in de weg. Hij biedt rust, gemak en overzicht.",
+          "In de praktijk betekent dat een leesbare tekstkolom, een duidelijke titel, handige knoppen en eenvoudig terugkeren naar de plek waar je gebleven was.",
+          "Dat is de basis. Pas daarna kun je reacties, beoordelingen, statistieken en een hele gemeenschap rond teksten toevoegen."
         ]
       },
       {
-        title: "Znajdź swoją wartość",
+        title: "Ontdek je eigen waarde",
         content: [
-          "Wartość twórcy nie polega wyłącznie na tym, że potrafi napisać tekst albo przygotować grafikę. Wartość polega na tym, że potrafi nadać sens temu, co tworzy.",
-          "Dobrze zaprojektowana przestrzeń do publikacji pomaga odbiorcy zobaczyć ten sens szybciej. Tytuł, opis, kategoria, okładka i czytelny tekst tworzą jedną całość.",
-          "MJ Reclame Reader ma być właśnie takim miejscem: prostym, eleganckim i skupionym na treści.",
-          "Masz poczuć, że otwierasz książkę, a nie przypadkowy wpis na stronie internetowej.",
-          "Dlatego pojawia się przewracanie stron. Idziesz dalej naturalnie: strona po stronie, rozdział po rozdziale."
+          "De waarde van een maker ligt niet alleen in het schrijven van teksten of het maken van ontwerpen, maar ook in het vermogen betekenis te geven aan wat hij of zij creëert.",
+          "Een goed ontworpen publicatieomgeving helpt het publiek die betekenis sneller te zien. Titel, beschrijving, categorie, omslag en leesbare tekst vormen samen één geheel.",
+          "De e-booklezer van MJ Reclame moet zo'n plek zijn: eenvoudig, elegant en gericht op de inhoud.",
+          "Het moet voelen alsof je een boek openslaat, niet alsof je zomaar een bericht op een website opent.",
+          "Daarom kun je pagina's omslaan. Je gaat op een natuurlijke manier verder: pagina voor pagina, hoofdstuk voor hoofdstuk."
         ]
       },
       {
-        title: "Twórz z pasją",
+        title: "Creëer met passie",
         content: [
-          "Pasja nie zastępuje rzemiosła, ale bez pasji rzemiosło szybko staje się puste. Twórca potrzebuje miejsca, w którym może pokazać obie te rzeczy.",
-          "Dlatego czytnik powinien być spokojny. Nie powinien walczyć z tekstem. Ma pomóc Ci zostać z autorem trochę dłużej.",
-          "Kiedy wracasz do tekstu, zapisujesz postęp i dodajesz zakładkę, czytnik zaczyna działać jak prawdziwa biblioteka.",
-          "Nawet najprostszy czytnik powinien dawać Ci wygodę, przejrzystość i pełną kontrolę nad sposobem czytania.",
-          "W kolejnych etapach można dopracować animację przewracania, pełny ekran, notatki i zapis czytania na koncie."
+          "Passie vervangt vakmanschap niet, maar zonder passie wordt vakmanschap al snel leeg. Een maker heeft een plek nodig om beide te laten zien.",
+          "Daarom moet de e-booklezer rust uitstralen. Hij moet niet met de tekst concurreren, maar je helpen wat langer bij de auteur te blijven.",
+          "Wanneer je terugkeert naar een tekst, je voortgang opslaat en een bladwijzer toevoegt, begint de e-booklezer als een echte bibliotheek te werken.",
+          "Zelfs de eenvoudigste e-booklezer moet gemak, overzicht en volledige controle over je leeservaring bieden.",
+          "In volgende fasen kunnen de bladeranimatie, volledig scherm, notities en het opslaan van leesvoortgang op je account worden verbeterd."
         ]
       },
       {
-        title: "Siła konsekwencji",
+        title: "De kracht van consequent handelen",
         content: [
-          "Konsekwencja to cicha moc, która zamienia dobre intencje w realne efekty. Nie chodzi o wielkie skoki, ale o małe kroki powtarzane każdego dnia.",
-          "To one budują markę, zaufanie i wolność, o której marzysz.",
-          "Działaj regularnie, nawet jeśli nikt nie patrzy. Twoja przyszłość Ci za to podziękuje.",
-          "W pracy twórczej najważniejsze bywa nie tempo, lecz powrót. Powrót do tekstu, do projektu, do poprawki, do kolejnej strony.",
-          "Czytnik ma wspierać właśnie ten powrót. Otwierasz tekst i jesteś tam, gdzie skończyłeś."
+          "Consequent handelen is een stille kracht die goede bedoelingen omzet in concrete resultaten. Het gaat niet om grote sprongen, maar om kleine stappen die je elke dag herhaalt.",
+          "Die stappen bouwen aan je merk, vertrouwen en de vrijheid waarvan je droomt.",
+          "Werk regelmatig, ook als niemand kijkt. Later zul je jezelf daarvoor dankbaar zijn.",
+          "Bij creatief werk is vaak niet het tempo, maar het terugkeren belangrijk. Terug naar de tekst, het ontwerp, de verbetering of de volgende pagina.",
+          "De e-booklezer moet juist dat terugkeren ondersteunen. Je opent de tekst en bent weer waar je gebleven was."
         ]
       },
       {
-        title: "Społeczność, która wspiera",
+        title: "Een gemeenschap die je steunt",
         content: [
-          "Twórca nie powinien być sam. Komentarz, dobra uwaga, konstruktywna opinia i osoba, która wraca do tekstu, potrafią dać więcej niż przypadkowe polubienie.",
-          "Społeczność w Strefie Twórców ma wspierać, a nie zagłuszać. Ma pomagać autorom i grafikom pokazywać swoje prace w lepszym świetle.",
-          "Właśnie dlatego proces akceptacji jest ważny. Jakość buduje zaufanie.",
-          "Dobrze przygotowany czytnik jest częścią tego zaufania. Pokazuje, że tekst ma wartość i zasługuje na odpowiednią formę.",
-          "To nie musi być od razu wielki system. Najpierw wystarczy dobry rytm czytania."
+          "Een maker hoeft niet alleen te staan. Een reactie, een goede opmerking, constructieve feedback of iemand die terugkeert naar een tekst kan meer betekenen dan een toevallige like.",
+          "De gemeenschap in de Makerszone moet ondersteunen, niet overstemmen. Ze moet auteurs en ontwerpers helpen hun werk beter te presenteren.",
+          "Daarom is het goedkeuringsproces belangrijk. Kwaliteit schept vertrouwen.",
+          "Een goed ontworpen e-booklezer maakt deel uit van dat vertrouwen. Hij laat zien dat een tekst waarde heeft en een passende vorm verdient.",
+          "Het hoeft niet meteen een groot systeem te zijn. Een prettig leesritme is om te beginnen voldoende."
         ]
       },
       {
-        title: "Działaj i mierz efekty",
+        title: "Onderneem actie en meet het resultaat",
         content: [
-          "Dobry system powinien pokazywać twórcy, co dzieje się z jego pracą. Ile osób czyta, gdzie przerywają, do czego wracają i co zapisują.",
-          "Na początku wystarczy prosta wersja: biblioteka, czytnik, postęp czytania i zakładki. Później można dodać komentarze, oceny i statystyki.",
-          "Najpierw dopracujmy wygodę czytania. Reszta będzie miała sens dopiero wtedy, gdy podstawy będą działały bez zarzutu.",
-          "Przewracanie stron jest jedną z tych podstaw. To naturalny gest i lepszy rytm czytania.",
-          "Połączenie wygody, estetyki i prostoty sprawia, że chce się zostać z tekstem dłużej."
+          "Een goed systeem moet makers laten zien wat er met hun werk gebeurt: hoeveel mensen lezen, waar ze stoppen, waarnaar ze terugkeren en wat ze bewaren.",
+          "In het begin volstaat een eenvoudige versie: bibliotheek, e-booklezer, leesvoortgang en bladwijzers. Later kunnen reacties, beoordelingen en statistieken worden toegevoegd.",
+          "Laten we eerst het leescomfort verbeteren. De rest heeft pas zin als de basis vlekkeloos werkt.",
+          "Pagina's omslaan is een van die basiselementen. Het is een natuurlijk gebaar dat een beter leesritme geeft.",
+          "De combinatie van comfort, vormgeving en eenvoud zorgt ervoor dat je langer bij een tekst wilt blijven."
         ]
       },
       {
-        title: "Podsumowanie",
+        title: "Samenvatting",
         content: [
-          "Czytnik MJ Reclame powinien wyglądać profesjonalnie, ale nie powinien przytłaczać. Najważniejszy jest tekst.",
-          "Wchodzisz, wybierasz tekst, czytasz, zmieniasz wielkość liter, zapisujesz postęp i wracasz później bez szukania miejsca.",
-          "To jest fundament, na którym można zbudować całą bibliotekę twórców.",
-          "Dobry układ strony pomaga przejść przez tekst spokojnie, bez szukania miejsca i bez rozpraszania uwagi.",
-          "Kiedy ten mechanizm będzie dopracowany, można go połączyć z tekstami zaakceptowanymi w Strefie Twórców."
+          "De e-booklezer van MJ Reclame moet professioneel ogen, zonder te overweldigen. De tekst staat centraal.",
+          "Je opent de lezer, kiest een tekst, leest, verandert de tekstgrootte, slaat je voortgang op en gaat later verder zonder je plek te hoeven zoeken.",
+          "Dat is de basis waarop een hele bibliotheek voor makers kan worden gebouwd.",
+          "Een goede pagina-indeling helpt je rustig door de tekst te gaan, zonder je plek te zoeken of afgeleid te worden.",
+          "Als dit mechanisme goed is uitgewerkt, kan het worden gekoppeld aan teksten die in de Makerszone zijn goedgekeurd."
         ]
       }
     ]
   },
   {
     id: "pisz-dziel-sie",
-    title: "Pisz. Dziel się. Buduj swoją markę.",
-    author: "Strefa Pisarzy",
-    category: "Dla autorów",
-    description: "Przeczytaj, jak autor może wyjść z tekstem do ludzi i zacząć budować własną markę.",
+    title: "Schrijf. Deel. Bouw je merk op.",
+    author: "Schrijverszone",
+    category: "Voor auteurs",
+    description: "Lees hoe een auteur teksten met anderen kan delen en een eigen merk kan opbouwen.",
     cover: "linear-gradient(145deg, #1f170a, #060706 55%, #6fd800)",
     chapters: [
       {
-        title: "Nie chowaj tekstów do szuflady",
+        title: "Laat je teksten niet in de la liggen",
         content: [
-          "Każdy autor zna ten moment: tekst jest gotowy, ale jeszcze przez długi czas leży w folderze, zeszycie albo notatniku.",
-          "Strefa Pisarzy pomaga zrobić pierwszy krok. Daje miejsce, porządek i szansę, żeby Twój tekst spotkał się z odbiorcami.",
-          "Najpierw tekst trafia do sprawdzenia. Po akceptacji może zostać pokazany w bibliotece i czytniku.",
-          "To ważne, bo publikacja powinna mieć formę. Nie wrzucasz tekstu w pustkę — pokazujesz go w czytelnym, dopracowanym układzie.",
-          "Czytnik pomaga uporządkować ten moment."
+          "Elke auteur kent dat moment: de tekst is klaar, maar blijft nog lang in een map, schrift of notitieboek liggen.",
+          "De Schrijverszone helpt je de eerste stap te zetten. Ze biedt ruimte, structuur en een kans om je tekst bij lezers te brengen.",
+          "De tekst wordt eerst gecontroleerd. Na goedkeuring kan hij in de bibliotheek en e-booklezer worden getoond.",
+          "Dat is belangrijk, want een publicatie verdient een passende vorm. Je laat je tekst niet zomaar ergens achter, maar presenteert hem in een leesbare, verzorgde opmaak.",
+          "De e-booklezer helpt dat moment structuur te geven."
         ]
       },
       {
-        title: "Czytaj wygodnie",
+        title: "Lees comfortabel",
         content: [
-          "Nawet dobry tekst może zostać porzucony, jeśli czyta się go niewygodnie. Za mała czcionka, zbyt szeroka kolumna albo brak zapisu postępu szybko zniechęcają.",
-          "Czytnik ma rozwiązać te problemy. Ma być prosty, szybki i przyjemny.",
-          "Auteur daje treść. System ma zadbać o sposób jej podania.",
-          "Przewracanie stron jest bliższe książce niż zwykłe przewijanie. Daje rytm, porządek i poczucie postępu.",
-          "Dlatego ten tryb czytania stawia na rytm strony i naturalny gest przejścia dalej."
+          "Zelfs een goede tekst kan worden weggelegd als hij niet prettig leest. Een te klein lettertype, een te brede tekstkolom of het ontbreken van opgeslagen voortgang ontmoedigt al snel.",
+          "De e-booklezer moet die problemen oplossen. Hij moet eenvoudig, snel en prettig zijn.",
+          "De auteur levert de inhoud. Het systeem zorgt voor de presentatie ervan.",
+          "Pagina's omslaan voelt meer als een boek dan gewoon scrollen. Het biedt ritme, structuur en een gevoel van voortgang.",
+          "Daarom draait deze leesmodus om het ritme van de pagina en de natuurlijke beweging naar de volgende pagina."
         ]
       },
       {
-        title: "Od fragmentu do książki",
+        title: "Van fragment tot boek",
         content: [
-          "Opublikowany fragment może stać się początkiem większego projektu. Jeśli czytelnicy reagują, komentują i wracają, autor dostaje jasny sygnał.",
-          "MJ Reclame może później pomóc w redakcji, korekcie, składzie, okładce, e-booku, audiobooku i druku.",
-          "Dlatego czytnik nie jest tylko dodatkiem. To część większej drogi od tekstu do publikacji.",
-          "Z czasem taki tekst może dostać okładkę, metrykę autora, kategorie, komentarze i statystyki.",
-          "Na tym etapie najważniejsze jest jedno: czyta się wygodnie albo nie. To właśnie sprawdzamy."
+          "Een gepubliceerd fragment kan het begin zijn van een groter project. Als lezers reageren, commentaar geven en terugkeren, krijgt de auteur een duidelijk signaal.",
+          "MJ Reclame kan later helpen met redactie, correctie, opmaak, omslag, e-book, audioboek en drukwerk.",
+          "Daarom is de e-booklezer niet zomaar een extraatje. Hij maakt deel uit van een groter traject van tekst naar publicatie.",
+          "Na verloop van tijd kan zo'n tekst een omslag, auteursgegevens, categorieën, reacties en statistieken krijgen.",
+          "In deze fase is één ding het belangrijkst: leest de tekst prettig of niet? Dat is wat we testen."
         ]
       }
     ]
   },
   {
     id: "tworz-inspiruj",
-    title: "Twórz. Inspiruj. Pokaż swoje prace.",
-    author: "Strefa Grafików",
-    category: "Grafika / portfolio",
-    description: "Zobacz, jak obraz, projekt i opowieść mogą pracować razem w portfolio twórcy.",
+    title: "Creëer. Inspireer. Toon je werk.",
+    author: "Ontwerperszone",
+    category: "Grafisch ontwerp / portfolio",
+    description: "Ontdek hoe beeld, ontwerp en verhaal kunnen samenwerken in het portfolio van een maker.",
     cover: "linear-gradient(145deg, #0b1b1c, #060706 55%, #6fd800)",
     chapters: [
       {
-        title: "Obraz przyciąga pierwszy",
+        title: "Het beeld trekt als eerste de aandacht",
         content: [
-          "Grafika często decyduje o pierwszym wrażeniu. Może zatrzymać wzrok, zbudować emocję i nadać projektowi charakter.",
-          "W Strefie Grafików prace mają być prezentowane jak portfolio, a nie przypadkowa galeria.",
-          "Każda grafika trafia najpierw do sprawdzenia, a po akceptacji może pojawić się publicznie.",
-          "Czytnik jest przede wszystkim dla tekstów, ale może też prezentować krótkie publikacje o projektach graficznych.",
-          "Dzięki temu grafik może opowiedzieć historię swojej pracy."
+          "Grafisch ontwerp bepaalt vaak de eerste indruk. Het kan de blik vasthouden, emoties oproepen en een project karakter geven.",
+          "In de Ontwerperszone moet werk worden gepresenteerd als een portfolio, niet als een willekeurige galerie.",
+          "Elk ontwerp wordt eerst gecontroleerd en kan na goedkeuring openbaar worden getoond.",
+          "De e-booklezer is in de eerste plaats bedoeld voor teksten, maar kan ook korte publicaties over grafische projecten tonen.",
+          "Zo kan een ontwerper het verhaal achter het eigen werk vertellen."
         ]
       },
       {
-        title: "Od ilustracji do produktu",
+        title: "Van illustratie tot product",
         content: [
-          "Dobra ilustracja może stać się okładką, plakatem, nadrukiem DTF, grafiką reklamową albo elementem identyfikacji wizualnej.",
-          "MJ Reclame łączy twórczość z realizacją. Dzięki temu grafika nie kończy się na ekranie.",
-          "Może trafić na koszulkę, książkę, baner, kubek lub materiał promocyjny.",
-          "W takim układzie czytnik i galeria nie konkurują ze sobą. Galeria pokazuje obraz, a czytnik daje miejsce na opowieść.",
-          "To może być ciekawy kierunek dla twórców, którzy chcą nie tylko pokazać pracę, ale też wyjaśnić jej sens."
+          "Een goede illustratie kan een omslag, poster, DTF-bedrukking, reclameontwerp of onderdeel van een visuele identiteit worden.",
+          "MJ Reclame verbindt creativiteit met uitvoering. Daardoor blijft een ontwerp niet beperkt tot het scherm.",
+          "Het kan op een T-shirt, boek, banner, mok of promotiemateriaal terechtkomen.",
+          "Op deze manier concurreren de e-booklezer en galerie niet met elkaar. De galerie toont het beeld en de e-booklezer biedt ruimte voor het verhaal.",
+          "Dat kan een interessante richting zijn voor makers die hun werk niet alleen willen tonen, maar ook de betekenis ervan willen uitleggen."
         ]
       }
     ]
@@ -199,7 +199,7 @@ async function init() {
       openBook(requestedBook.id);
     } else {
       renderLibrary();
-      showToast("Ten tekst nie jest dostępny w czytniku.");
+      showToast("Deze tekst is niet beschikbaar in de e-booklezer.");
     }
   } else {
     renderLibrary();
@@ -207,7 +207,7 @@ async function init() {
 
   const lastBook = Object.keys(state.progress || {})[0];
   if (lastBook) {
-    showToast("Wróciłeś do swoich ustawień czytania.");
+    showToast("Je leesinstellingen zijn hersteld.");
   }
 }
 
@@ -293,7 +293,7 @@ function bindEvents() {
       state.currentPageIndex = 0;
       repaginateAndRender();
       saveState();
-      showToast("Dopasowano długość strony.");
+      showToast("De paginalengte is aangepast.");
     });
   });
 
@@ -379,16 +379,16 @@ async function loadPublishedBooks() {
       .from("submissions")
       .select("id,title,category,summary,content,published_at,created_at,profiles(username,email)")
       .eq("type", "tekst")
-      .eq("status", "gepubliceerd")
+      .eq("status", "opublikowane")
       .order("published_at", { ascending: false });
 
     if (error) throw error;
 
     BOOKS = (data || []).map((item, index) => mapSubmissionToBook(item, index));
   } catch (error) {
-    console.warn("Nie udało się pobrać tekstów z Supabase:", error);
+    console.warn("De teksten konden niet worden opgehaald uit Supabase:", error);
     BOOKS = [];
-    showToast("Nie udało się teraz załadować biblioteki tekstów.");
+    showToast("De bibliotheek kon niet worden geladen.");
   }
 }
 
@@ -403,10 +403,10 @@ function mapSubmissionToBook(item, index) {
   return {
     id: "submission-" + item.id,
     submissionId: item.id,
-    title: item.title || "Tekst bez tytułu",
+    title: item.title || "Tekst zonder titel",
     author: item.profiles?.username || "Auteur MJ Reclame",
     category: formatCategory(item.category || "tekst"),
-    description: item.summary || "Otwórz tekst i czytaj w wygodnym układzie online.",
+    description: item.summary || "Open de tekst en lees comfortabel online.",
     cover: gradients[index % gradients.length],
     chapters: [
       {
@@ -419,7 +419,7 @@ function mapSubmissionToBook(item, index) {
 
 function splitTextIntoParagraphs(text) {
   const normalized = String(text || "").replace(/\r\n/g, "\n").trim();
-  if (!normalized) return ["Ten tekst nie ma jeszcze treści do wyświetlenia."];
+  if (!normalized) return ["Deze tekst bevat nog geen inhoud om te tonen."];
   const parts = normalized
     .split(/\n\s*\n+/)
     .map(part => part.replace(/\n+/g, " ").trim())
@@ -429,11 +429,11 @@ function splitTextIntoParagraphs(text) {
 
 function formatCategory(value) {
   const labels = {
-    opowiadanie: "Opowiadanie",
-    fragment_ksiazki: "Fragment książki",
-    poezja: "Poezja",
-    esej: "Esej",
-    inne: "Inne",
+    opowiadanie: "Verhaal",
+    fragment_ksiazki: "Boekfragment",
+    poezja: "Poëzie",
+    esej: "Essay",
+    inne: "Overig",
     tekst: "Tekst"
   };
   return labels[value] || value || "Tekst";
@@ -453,7 +453,7 @@ function renderLibrary(view = "library") {
   if (view === "bookmarks") books = books.filter(book => state.bookmarks[book.id]);
 
   if (!books.length) {
-    els.bookGrid.innerHTML = `<div class="author-publication-box"><strong>Nie ma jeszcze tekstów do czytania.</strong><p>Gdy autorzy opublikują goedgekeurd teksty, pojawią się tutaj jako biblioteka czytnika MJ Reclame.</p></div>`;
+    els.bookGrid.innerHTML = `<div class="author-publication-box"><strong>Er zijn nog geen teksten om te lezen.</strong><p>Zodra auteurs goedgekeurde teksten publiceren, verschijnen ze hier in de bibliotheek van MJ Reclame.</p></div>`;
     return;
   }
 
@@ -467,7 +467,7 @@ function renderLibrary(view = "library") {
           <p>${escapeHtml(book.description)}</p>
           <div class="book-progress">
             <div class="progress-track"><div class="progress-fill"></div></div>
-            <span>${progress ? `Postęp: ${progress}%` : "Nie rozpoczęto"}</span>
+            <span>${progress ? `Voortgang: ${progress}%` : "Nog niet begonnen"}</span>
           </div>
         </div>
       </article>
@@ -490,7 +490,7 @@ function openBook(bookId, chapterIndex = null, pageIndex = null) {
 
   els.libraryView.hidden = true;
   els.readerView.hidden = false;
-  els.topbarMode.textContent = "Czytanie";
+  els.topbarMode.textContent = "Lezen";
   els.topbarBookTitle.textContent = book.title;
 
   renderToc(book);
@@ -502,7 +502,7 @@ function openBook(bookId, chapterIndex = null, pageIndex = null) {
 function showLibrary() {
   els.readerView.hidden = true;
   els.libraryView.hidden = false;
-  els.topbarMode.textContent = "Biblioteka";
+  els.topbarMode.textContent = "Bibliotheek";
   els.topbarBookTitle.textContent = "MJ Reclame Reader";
   renderLibrary();
 }
@@ -535,7 +535,7 @@ function renderChapter() {
   state.currentPageIndex = Math.max(0, Math.min(state.currentPageIndex, currentPages.length - 1));
 
   els.bookMeta.textContent = `${book.author} • ${book.category}`;
-  els.chapterNumber.textContent = `Rozdział ${state.currentChapterIndex + 1}`;
+  els.chapterNumber.textContent = `Hoofdstuk ${state.currentChapterIndex + 1}`;
   els.chapterTitle.textContent = chapter.title;
 
   renderCurrentPage();
@@ -561,7 +561,7 @@ function renderCurrentPage() {
   const absolutePage = getAbsolutePageNumber(book, state.currentChapterIndex, state.currentPageIndex);
   const percent = Math.max(0, Math.min(100, Math.round((absolutePage / totalPages) * 100)));
 
-  els.pageIndicator.textContent = `Strona ${absolutePage} / ${totalPages}`;
+  els.pageIndicator.textContent = `Pagina ${absolutePage} / ${totalPages}`;
   els.progressText.textContent = `${percent}%`;
   els.progressSlider.value = percent;
 
@@ -633,7 +633,7 @@ function jumpToProgress(percent) {
       state.currentChapterIndex = c;
       state.currentPageIndex = targetAbsolute - count - 1;
       renderChapter();
-      showToast("Jesteś na wybranej stronie.");
+      showToast("Je bent op de geselecteerde pagina.");
       return;
     }
     count += pages.length;
@@ -744,7 +744,7 @@ function addBookmark() {
   if (!state.favorites.includes(book.id)) state.favorites.push(book.id);
 
   saveState();
-  showToast(`Zapisano stronę ${absolutePage}.`);
+  showToast(`Pagina ${absolutePage} opgeslagen.`);
 }
 
 function applySettings() {
@@ -780,7 +780,7 @@ function loadState() {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     Object.assign(state, saved);
   } catch (e) {
-    console.warn("Nie udało się wczytać stanu czytnika.", e);
+    console.warn("De leesinstellingen konden niet worden geladen.", e);
   }
 }
 

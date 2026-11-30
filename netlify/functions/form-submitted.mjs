@@ -189,6 +189,7 @@ async function smtpSendRawMail({ to, subject, html, text }) {
 }
 
 function orderSummaryHtml(data) {
+  const nl = isDutch(data);
   const message = pick(data, ["message", "wiadomosc", "bericht"]);
   const productCode = pick(data, ["product_code", "produkt"]);
   const productSize = pick(data, ["product_size", "rozmiar"]);
@@ -198,12 +199,12 @@ function orderSummaryHtml(data) {
   if (message) return `<div class="summary-message">${textToHtml(message)}</div>`;
 
   const rows = [];
-  if (productCode) rows.push(["Produkt / kod", productCode]);
-  if (productSize) rows.push(["Rozmiar", productSize]);
-  if (productColor) rows.push(["Kolor", productColor]);
-  if (productQty) rows.push(["Ilość", productQty]);
+  if (productCode) rows.push([nl ? "Product / code" : "Produkt / kod", productCode]);
+  if (productSize) rows.push([nl ? "Maat" : "Rozmiar", productSize]);
+  if (productColor) rows.push([nl ? "Kleur" : "Kolor", productColor]);
+  if (productQty) rows.push([nl ? "Aantal" : "Ilość", productQty]);
 
-  if (!rows.length) return `<p>Zapytanie zostało przyjęte do wyceny.</p>`;
+  if (!rows.length) return `<p>${nl ? "Je aanvraag is ontvangen." : "Zapytanie zostało przyjęte do wyceny."}</p>`;
 
   return `<table class="summary-table">${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
 }
@@ -212,19 +213,19 @@ function makeHtmlEmail(data) {
   const lang = isDutch(data) ? "nl" : "pl";
   const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
   const logoUrl = `${siteUrl}${LOGO_PATH}`;
-  const name = pick(data, ["name", "naam", "imie", "imię", "full_name"]) || "Kliencie";
+  const name = pick(data, ["name", "naam", "imie", "imię", "full_name"]) || (isDutch(data) ? "klant" : "Kliencie");
 
   const copy = lang === "nl"
     ? {
         title: "Bedankt voor je aanvraag",
-        hello: "Dzień dobry",
-        subtitle: "Otrzymaliśmy Twoje zapytanie dotyczące odzieży z nadrukiem DTF.",
-        intro: "Przygotujemy wycenę po sprawdzeniu modelu, ilości, kolorów, rozmiarów oraz przesłanej grafiki.",
-        summary: "Podsumowanie zapytania",
-        graphicsTitle: "Grafika do druku DTF",
-        graphicsText: "Jeśli do formularza dodano logo, projekt lub plik graficzny, uwzględnimy go przy wycenie DTF.",
-        next: "W razie potrzeby skontaktujemy się, aby doprecyzować plik, format grafiki, umiejscowienie nadruku albo termin realizacji.",
-        footer: "Ta wiadomość została wysłana automatycznie jako potwierdzenie otrzymania formularza."
+        hello: "Goedendag",
+        subtitle: "We hebben je aanvraag voor kleding met DTF-bedrukking ontvangen.",
+        intro: "We maken een offerte nadat we het model, het aantal, de kleuren, de maten en het ingezonden ontwerp hebben gecontroleerd.",
+        summary: "Samenvatting van je aanvraag",
+        graphicsTitle: "Ontwerp voor DTF-bedrukking",
+        graphicsText: "Als je een logo, ontwerp of grafisch bestand hebt toegevoegd, nemen we dit mee in de offerte voor DTF-bedrukking.",
+        next: "Indien nodig nemen we contact met je op om het bestand, het formaat van het ontwerp, de plaats van de bedrukking of de gewenste levertijd af te stemmen.",
+        footer: "Dit bericht is automatisch verzonden als bevestiging van ontvangst van het formulier."
       }
     : {
         title: "Dziękujemy za zapytanie",
@@ -301,7 +302,8 @@ function makeHtmlEmail(data) {
 }
 
 function makeTextEmail(data) {
-  const name = pick(data, ["name", "naam", "imie", "imię", "full_name"]) || "Kliencie";
+  const nl = isDutch(data);
+  const name = pick(data, ["name", "naam", "imie", "imię", "full_name"]) || (isDutch(data) ? "klant" : "Kliencie");
   const message = pick(data, ["message", "wiadomosc", "bericht"]);
   const productCode = pick(data, ["product_code", "produkt"]);
   const productSize = pick(data, ["product_size", "rozmiar"]);
@@ -309,26 +311,26 @@ function makeTextEmail(data) {
   const productQty = pick(data, ["product_quantity", "ilosc", "ilość"]);
 
   const lines = [
-    `Dzień dobry, ${name}.`,
+    `${nl ? "Goedendag" : "Dzień dobry"}, ${name}.`,
     "",
-    "Dziękujemy za zapytanie dotyczące odzieży z nadrukiem DTF.",
-    "Przygotujemy wycenę po sprawdzeniu produktu, rozmiarów, kolorów, ilości oraz przesłanej grafiki.",
+    nl ? "Bedankt voor je aanvraag voor kleding met DTF-bedrukking." : "Dziękujemy za zapytanie dotyczące odzieży z nadrukiem DTF.",
+    nl ? "We maken een offerte nadat we het product, de maten, de kleuren, het aantal en het ingezonden ontwerp hebben gecontroleerd." : "Przygotujemy wycenę po sprawdzeniu produktu, rozmiarów, kolorów, ilości oraz przesłanej grafiki.",
     "",
-    "Podsumowanie zapytania:",
+    nl ? "Samenvatting van je aanvraag:" : "Podsumowanie zapytania:",
     "",
   ];
 
   if (message) {
     lines.push(message);
   } else {
-    if (productCode) lines.push(`Produkt / kod: ${productCode}`);
-    if (productSize) lines.push(`Rozmiar: ${productSize}`);
-    if (productColor) lines.push(`Kolor: ${productColor}`);
-    if (productQty) lines.push(`Ilość: ${productQty}`);
+    if (productCode) lines.push(`${nl ? "Product / code" : "Produkt / kod"}: ${productCode}`);
+    if (productSize) lines.push(`${nl ? "Maat" : "Rozmiar"}: ${productSize}`);
+    if (productColor) lines.push(`${nl ? "Kleur" : "Kolor"}: ${productColor}`);
+    if (productQty) lines.push(`${nl ? "Aantal" : "Ilość"}: ${productQty}`);
   }
 
   lines.push("");
-  lines.push("Jeśli do formularza dodano logo, projekt lub plik graficzny, uwzględnimy go przy wycenie DTF.");
+  lines.push(nl ? "Als je een logo, ontwerp of grafisch bestand hebt toegevoegd, nemen we dit mee in de offerte voor DTF-bedrukking." : "Jeśli do formularza dodano logo, projekt lub plik graficzny, uwzględnimy go przy wycenie DTF.");
   lines.push("");
   lines.push("MJ Reclame");
   lines.push("+31 6 832 69 533");
@@ -351,7 +353,7 @@ async function sendCustomerConfirmation(data) {
     return;
   }
 
-  const subject = "MJ Reclame — potwierdzenie zapytania DTF";
+  const subject = isDutch(data) ? "MJ Reclame — bevestiging van je DTF-aanvraag" : "MJ Reclame — potwierdzenie zapytania DTF";
 
   await smtpSendRawMail({
     to: customerEmail,
