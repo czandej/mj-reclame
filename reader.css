@@ -85,7 +85,7 @@ button, input { font: inherit; }
   width: 96px;
   height: 72px;
   object-fit: contain;
-  filter: drop-shadow(0 0 18px rgba(105,240,0,.28));
+  filter: none;
 }
 
 .logo-mark {

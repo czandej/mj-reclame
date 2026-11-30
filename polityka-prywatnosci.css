@@ -168,7 +168,7 @@ a { color: inherit; }
 }
 
 .hero-panel img {
-  width: 190px;
+  width: 190px; height:116px; object-fit:contain !important;
   margin: 0 auto 16px;
 }
 
@@ -341,7 +341,7 @@ a { color: inherit; }
 }
 
 .footer img {
-  width: 90px;
+  width: 90px; height:55px; object-fit:contain;
 }
 
 .footer-links {
@@ -437,7 +437,7 @@ img, video, canvas, svg {
 
   .brand img {
     width: 96px;
-    height: auto;
+    height:59px;
   }
 
   .main-nav {
@@ -1172,3 +1172,6 @@ img, video, canvas, svg {
     object-fit: cover !important;
   }
 }
+
+/* Logo: preserve full artwork in the privacy card. */
+.company-hero .hero-panel img, .privacy-hero .hero-panel img { object-fit: contain !important; }

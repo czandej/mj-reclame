@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'mj-reclame-pwa-v33-20261129-1';
+const CACHE_VERSION = 'mj-reclame-pwa-v34-20261130-1';
 const CORE = [
   '/',
   '/offline.html',

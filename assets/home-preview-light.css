@@ -494,7 +494,7 @@ body.mj-dynamic-bg .hero::after { display:none !important; content:none !importa
     grid-template-columns:72px 1fr auto !important;
     gap:8px !important;
   }
-  .brand img { width:66px !important; height:auto !important; }
+  .brand img { width:66px !important; height:46px !important; }
   .language-switcher { display:none !important; }
   .quote {
     min-height:38px !important;

@@ -271,13 +271,20 @@ function formatAddress(label, email) {
   return safeLabel ? `${encodeHeader(safeLabel)} <${safeEmail}>` : `<${safeEmail}>`;
 }
 
-function buildMime({ from, to, replyTo, subject, text, attachments = [] }) {
+function buildClientHtml(text, lang) {
+  const safe = String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+  return `<!doctype html><html lang="${lang === "nl" ? "nl" : "pl"}"><body style="font-family:Arial,sans-serif;color:#222"><img src="https://www.reclamemj.nl/assets/logo-mj-reclame-transparent.png" alt="MJ Reclame" width="104" height="104" style="display:block;margin:0 0 16px"><div>${safe}</div></body></html>`;
+}
+
+function buildMime({ from, to, replyTo, subject, text, html, attachments = [] }) {
   const boundaryMixed = "mj_mixed_" + crypto.randomBytes(12).toString("hex");
   const messageIdDomain = (process.env.MAIL_DOMAIN || "reclamemj.nl").replace(/[^a-z0-9.-]/gi, "") || "reclamemj.nl";
   const messageId = `<${Date.now()}.${crypto.randomBytes(8).toString("hex")}@${messageIdDomain}>`;
 
   const hasAttachments = attachments.some(file => file.content && file.content.length > 0 && file.content.length <= 7 * 1024 * 1024);
 
+  const hasAlternative = Boolean(html) && !hasAttachments;
+  const boundaryAlt = "mj_alt_" + crypto.randomBytes(12).toString("hex");
   const headers = [
     `From: ${from}`,
     `To: ${to}`,
@@ -287,10 +294,14 @@ function buildMime({ from, to, replyTo, subject, text, attachments = [] }) {
     `Message-ID: ${messageId}`,
     `MIME-Version: 1.0`,
     `X-Mailer: MJ Reclame Website`,
-    hasAttachments ? `Content-Type: multipart/mixed; boundary="${boundaryMixed}"` : `Content-Type: text/plain; charset=UTF-8`,
-    hasAttachments ? "" : `Content-Transfer-Encoding: base64`
+    hasAttachments ? `Content-Type: multipart/mixed; boundary="${boundaryMixed}"` : hasAlternative ? `Content-Type: multipart/alternative; boundary="${boundaryAlt}"` : `Content-Type: text/plain; charset=UTF-8`,
+    hasAttachments || hasAlternative ? "" : `Content-Transfer-Encoding: base64`
   ].filter(line => line !== null && line !== undefined).join("\r\n");
 
+  if (hasAlternative) {
+    const part = (type, content) => `--${boundaryAlt}\r\nContent-Type: ${type}; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64Utf8(content)}\r\n`;
+    return headers.replace(/\r\n$/, "") + "\r\n\r\n" + part("text/plain", text) + part("text/html", html) + `--${boundaryAlt}--\r\n`;
+  }
   if (!hasAttachments) {
     return headers + "\r\n\r\n" + b64Utf8(text) + "\r\n";
   }
@@ -338,7 +349,7 @@ function smtpCommand(socket, command, expected = [250]) {
   });
 }
 
-async function sendMail({ to, replyTo, subject, text, attachments }) {
+async function sendMail({ to, replyTo, subject, text, html, attachments }) {
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT || 465);
   const user = process.env.SMTP_USER;
@@ -374,6 +385,7 @@ async function sendMail({ to, replyTo, subject, text, attachments }) {
       replyTo,
       subject,
       text,
+      html,
       attachments,
     });
 
@@ -463,11 +475,13 @@ export async function handler(event) {
       attachments: files,
     });
 
+    const clientText = buildClientText(fields, files, lang);
     await sendMail({
       to: customerEmail,
       replyTo: process.env.MAIL_REPLY_TO || DEFAULT_TO,
       subject: L.clientSubject,
-      text: buildClientText(fields, files, lang),
+      text: clientText,
+      html: buildClientHtml(clientText, lang),
       attachments: [],
     });
 

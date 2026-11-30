@@ -249,7 +249,7 @@ function makeHtmlEmail(data) {
     .wrapper{width:100%;background:radial-gradient(circle at 15% 0%,rgba(71,223,0,.22),transparent 32%),#0b100d;padding:28px 0;}
     .mail{max-width:720px;margin:0 auto;background:#111815;border:1px solid rgba(71,223,0,.34);border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35);}
     .header{padding:28px 30px;background:linear-gradient(135deg,#071009,#15211a);border-bottom:4px solid #47df00;}
-    .logo{display:block;max-width:190px;height:auto;margin:0 0 22px;}
+    .logo{display:block;width:104px;max-width:100%;height:auto;margin:0 0 22px;}
     .kicker{margin:0 0 8px;color:#47df00;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;}
     h1{margin:0;color:#fff;font-size:34px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;}
     .content{padding:28px 30px;}
@@ -269,7 +269,7 @@ function makeHtmlEmail(data) {
   <div class="wrapper">
     <div class="mail">
       <div class="header">
-        <img class="logo" src="${esc(logoUrl)}" alt="MJ Reclame">
+        <img class="logo" src="${esc(logoUrl)}" alt="MJ Reclame" width="104" height="104">
         <p class="kicker">MJ Reclame / DTF</p>
         <h1>${esc(copy.title)}</h1>
       </div>
