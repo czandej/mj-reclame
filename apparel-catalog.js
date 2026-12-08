@@ -78,6 +78,11 @@
       const raw = localStorage.getItem(storageKey);
       inquiry = raw ? JSON.parse(raw) : [];
       if(!Array.isArray(inquiry)) inquiry = [];
+      inquiry = inquiry.filter(item => item && typeof item === "object").map(item => {
+        const card = cards.find(c => c.dataset.code === String(item.code));
+        const name = card?.querySelector("h3")?.textContent.trim();
+        return {...item, name: name || item.name};
+      });
     } catch(e) {
       inquiry = [];
     }
@@ -90,9 +95,9 @@
   }
 
   function displayPrintLabel(print){
-    if(lang !== "nl") return print.label;
+    
     const option = window.MJApparelPricing?.printOptions?.find(o => o.key === print.key);
-    return option?.nl || print.label;
+    return option?.[lang] || print.label;
   }
 
   function makeSummary(){
@@ -150,7 +155,7 @@
     }
     sendBtn.classList.remove("is-disabled");
     const first = inquiry[0] || {};
-    sendBtn.href = `${labels.sendBase}?produkt=${encodeURIComponent("zapytanie-zbiorcze")}&rozmiar=${encodeURIComponent("różne")}&kolor=${encodeURIComponent("różne")}&ilosc=${encodeURIComponent(inquiry.reduce((acc, item) => acc + safeQty(item.qty), 0))}&wiadomosc=${encodeURIComponent(message)}&dtf_zapytanie=1`;
+    sendBtn.href = `${labels.sendBase}?produkt=${encodeURIComponent("zapytanie-zbiorcze")}&rozmiar=${encodeURIComponent(lang === "nl" ? "diverse" : "różne")}&kolor=${encodeURIComponent(lang === "nl" ? "diverse" : "różne")}&ilosc=${encodeURIComponent(inquiry.reduce((acc, item) => acc + safeQty(item.qty), 0))}&wiadomosc=${encodeURIComponent(message)}&dtf_zapytanie=1`;
   }
 
   function renderInquiry(){

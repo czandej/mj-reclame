@@ -60,12 +60,18 @@
   }
 
   const contactForm = document.querySelector("form");
+  const service = contactForm?.querySelector('[name="service"]');
+  const fromCatalog = Boolean(fields.product_code || fields.product_inquiry);
+  if (service && fromCatalog && !service.value) service.value = "DTF / odzież z nadrukiem";
   if (contactForm && !document.querySelector(".dtf-upload-note")) {
     const note = document.createElement("div");
     note.className = "dtf-upload-note";
     note.innerHTML = isNl
       ? "<strong>DTF-bedrukking:</strong> voeg je logo, ontwerp of grafische bestanden toe als bijlage. Dat helpt ons om de offerte nauwkeuriger te maken."
       : "<strong>Druk DTF:</strong> dołącz logo, projekt lub pliki graficzne jako załącznik. To pomoże przygotować dokładniejszą wycenę.";
+    const updateNote = () => { note.style.display = service?.value === "DTF / odzież z nadrukiem" ? "" : "none"; };
     contactForm.insertBefore(note, contactForm.firstChild);
+    service?.addEventListener("change", updateNote);
+    updateNote();
   }
 })();
