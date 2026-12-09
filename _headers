@@ -33,3 +33,12 @@
   Service-Worker-Allowed: /
 /site.webmanifest
   Cache-Control: no-cache
+
+/site-nl.webmanifest
+  Cache-Control: no-cache
+/favicon-96x96.png
+  Cache-Control: public, max-age=3600
+/google5ba54cb0a61506d7.html
+  Cache-Control: no-cache
+/offline*.html
+  X-Robots-Tag: noindex, nofollow

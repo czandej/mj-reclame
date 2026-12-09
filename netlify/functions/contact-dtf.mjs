@@ -148,7 +148,7 @@ function labels(lang) {
     clientSubject: "Bevestiging van je aanvraag bij MJ Reclame",
     hello: "Goedendag",
     clientIntro1: "Bedankt voor het versturen van je aanvraag naar MJ Reclame.",
-    clientIntro2: "Wij hebben je aanvraag voor kleding met DTF-bedrukking ontvangen.",
+    clientIntro2: "We hebben je aanvraag ontvangen en bekijken de details om je zo goed mogelijk verder te helpen.",
     summary: "Samenvatting van de aanvraag",
     filesInfo: "Als er grafische bestanden zijn toegevoegd, nemen wij deze mee in de offerte.",
     attachedFiles: "Toegevoegde bestanden",
@@ -170,7 +170,7 @@ function labels(lang) {
     clientSubject: "Potwierdzenie zapytania MJ Reclame",
     hello: "Dzień dobry",
     clientIntro1: "Dziękujemy za przesłanie zapytania do MJ Reclame.",
-    clientIntro2: "Otrzymaliśmy zapytanie dotyczące odzieży z nadrukiem DTF.",
+    clientIntro2: "Otrzymaliśmy Twoje zapytanie i zapoznamy się ze szczegółami, aby odpowiednio na nie odpowiedzieć.",
     summary: "Podsumowanie zapytania",
     filesInfo: "Jeżeli do formularza dołączono pliki graficzne, uwzględnimy je przy przygotowaniu wyceny.",
     attachedFiles: "Przesłane pliki",
@@ -228,6 +228,12 @@ function buildClientText(fields, files, lang) {
   return sanitizeText(lines.join("\n"));
 }
 
+function displayService(fields, lang) {
+  const value = getField(fields, ["service"], "-");
+  const nl = {"Reklama":"Reclame","Druk":"Drukwerk","DTF / odzież z nadrukiem":"DTF / bedrukte kleding","Projektowanie graficzne":"Grafisch ontwerp","Wydawnictwo":"Uitgeverij","E-book / audiobook":"E-book / audioboek","Strefa Twórców":"Makerszone","Inne":"Anders"};
+  return lang === "nl" ? (nl[value] || value) : value;
+}
+
 function buildOwnerText(fields, files, lang) {
   const L = labels(lang);
   const lines = [
@@ -236,7 +242,7 @@ function buildOwnerText(fields, files, lang) {
     `${L.name}: ${getField(fields, ["name", "naam"], "-")}`,
     `${L.email}: ${getField(fields, ["email"], "-")}`,
     `${L.phone}: ${getField(fields, ["phone"], "-")}`,
-    `${L.service}: ${getField(fields, ["service"], "-")}`,
+    `${L.service}: ${displayService(fields, lang)}`,
     `${L.quantity}: ${getField(fields, ["quantity"], "-")}`,
     `${L.deadline}: ${getField(fields, ["deadline"], "-")}`,
     "",

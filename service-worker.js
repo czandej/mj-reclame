@@ -1,7 +1,11 @@
-const CACHE_VERSION = 'mj-reclame-pwa-v34-20261130-1';
+const CACHE_VERSION = 'mj-reclame-pwa-v36-20261208-1';
 const CORE = [
   '/',
   '/offline.html',
+  '/offline-pl.html',
+  '/offline-nl.html',
+  '/site-nl.webmanifest',
+  '/favicon-96x96.png',
   '/site.webmanifest',
   '/assets/logo-mj-reclame.png',
   '/assets/logo-mj-reclame-transparent.png',
@@ -33,7 +37,10 @@ self.addEventListener('activate', event => {
 });
 
 function shouldBypass(url){
-  return url.pathname.startsWith('/panel/') ||
+  return url.pathname === '/panel' || url.pathname.startsWith('/panel/') ||
+    url.pathname.startsWith('/.netlify/') ||
+    /\/google[0-9a-f]+\.html$/i.test(url.pathname) ||
+    /\/(?:login|rejestracja|reset-hasla|panel-tworcy|moje-prace|dodaj-tekst|dodaj-grafike)\.html$/i.test(url.pathname) ||
     /\/auth-callback\.html$/i.test(url.pathname) ||
     /\/admin-[^/]*\.html$/i.test(url.pathname);
 }
@@ -73,7 +80,7 @@ self.addEventListener('fetch', event => {
   if(shouldBypass(url)) return;
 
   if(request.mode === 'navigate'){
-    event.respondWith(networkFirst(request, '/offline.html'));
+    event.respondWith(networkFirst(request, url.pathname.startsWith('/nl/') || url.pathname === '/nl' ? '/offline-nl.html' : url.pathname.startsWith('/pl/') || url.pathname === '/pl' ? '/offline-pl.html' : '/offline.html'));
     return;
   }
 
@@ -83,7 +90,7 @@ self.addEventListener('fetch', event => {
   }
 
   if(/\.(?:png|jpg|jpeg|gif|webp|svg|ico)$/i.test(url.pathname)){
-    event.respondWith(cacheFirst(request));
+    event.respondWith(networkFirst(request));
   }
 });
 

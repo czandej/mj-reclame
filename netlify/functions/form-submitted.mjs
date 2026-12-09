@@ -28,7 +28,8 @@ function pick(data, names) {
 function isDutch(data) {
   const lang = pick(data, ["language", "lang", "taal"]).toLowerCase();
   const msg = pick(data, ["message", "wiadomosc", "bericht"]).toLowerCase();
-  return lang === "nl" || msg.includes("graag ontvang ik") || msg.includes("offerte");
+  if (lang === "nl" || lang === "pl") return lang === "nl";
+  return msg.includes("graag ontvang ik") || msg.includes("offerte");
 }
 
 function parseEmailAddress(value = "") {
@@ -219,23 +220,23 @@ function makeHtmlEmail(data) {
     ? {
         title: "Bedankt voor je aanvraag",
         hello: "Goedendag",
-        subtitle: "We hebben je aanvraag voor kleding met DTF-bedrukking ontvangen.",
-        intro: "We maken een offerte nadat we het model, het aantal, de kleuren, de maten en het ingezonden ontwerp hebben gecontroleerd.",
+        subtitle: "We hebben je aanvraag ontvangen.",
+        intro: "We bekijken de details van je aanvraag en nemen zo nodig contact met je op.",
         summary: "Samenvatting van je aanvraag",
-        graphicsTitle: "Ontwerp voor DTF-bedrukking",
-        graphicsText: "Als je een logo, ontwerp of grafisch bestand hebt toegevoegd, nemen we dit mee in de offerte voor DTF-bedrukking.",
-        next: "Indien nodig nemen we contact met je op om het bestand, het formaat van het ontwerp, de plaats van de bedrukking of de gewenste levertijd af te stemmen.",
+        graphicsTitle: "Bijgevoegde bestanden",
+        graphicsText: "Als je bestanden hebt toegevoegd, nemen we die mee bij de beoordeling van je aanvraag.",
+        next: "Indien nodig nemen we contact met je op om de details en de gewenste termijn af te stemmen.",
         footer: "Dit bericht is automatisch verzonden als bevestiging van ontvangst van het formulier."
       }
     : {
         title: "Dziękujemy za zapytanie",
         hello: "Dzień dobry",
-        subtitle: "Otrzymaliśmy Twoje zapytanie dotyczące odzieży z nadrukiem DTF.",
-        intro: "Przygotujemy wycenę po sprawdzeniu modelu, ilości, kolorów, rozmiarów oraz przesłanej grafiki.",
+        subtitle: "Otrzymaliśmy Twoje zapytanie.",
+        intro: "Zapoznamy się ze szczegółami i w razie potrzeby skontaktujemy się z Tobą.",
         summary: "Podsumowanie zapytania",
-        graphicsTitle: "Grafika do druku DTF",
-        graphicsText: "Jeśli do formularza dodano logo, projekt lub plik graficzny, uwzględnimy go przy wycenie DTF.",
-        next: "W razie potrzeby skontaktujemy się, aby doprecyzować plik, format grafiki, umiejscowienie nadruku albo termin realizacji.",
+        graphicsTitle: "Załączone pliki",
+        graphicsText: "Jeśli do formularza dodano pliki, uwzględnimy je przy analizie zapytania.",
+        next: "W razie potrzeby skontaktujemy się, aby doprecyzować szczegóły i termin realizacji.",
         footer: "Ta wiadomość została wysłana automatycznie jako potwierdzenie otrzymania formularza."
       };
 
@@ -271,7 +272,7 @@ function makeHtmlEmail(data) {
     <div class="mail">
       <div class="header">
         <img class="logo" src="${esc(logoUrl)}" alt="MJ Reclame" width="104" height="104">
-        <p class="kicker">MJ Reclame / DTF</p>
+        <p class="kicker">MJ Reclame</p>
         <h1>${esc(copy.title)}</h1>
       </div>
       <div class="content">
@@ -285,7 +286,7 @@ function makeHtmlEmail(data) {
         <div class="box">
           <h2>${esc(copy.graphicsTitle)}</h2>
           <p class="lead" style="font-size:15px;margin-bottom:6px">${esc(copy.graphicsText)}</p>
-          <span class="pill">DTF / Direct To Film</span>
+          
         </div>
         <p class="lead">${esc(copy.next)}</p>
       </div>
@@ -313,8 +314,8 @@ function makeTextEmail(data) {
   const lines = [
     `${nl ? "Goedendag" : "Dzień dobry"}, ${name}.`,
     "",
-    nl ? "Bedankt voor je aanvraag voor kleding met DTF-bedrukking." : "Dziękujemy za zapytanie dotyczące odzieży z nadrukiem DTF.",
-    nl ? "We maken een offerte nadat we het product, de maten, de kleuren, het aantal en het ingezonden ontwerp hebben gecontroleerd." : "Przygotujemy wycenę po sprawdzeniu produktu, rozmiarów, kolorów, ilości oraz przesłanej grafiki.",
+    nl ? "Bedankt voor je aanvraag." : "Dziękujemy za zapytanie.",
+    nl ? "We bekijken de details van je aanvraag." : "Zapoznamy się ze szczegółami Twojego zapytania.",
     "",
     nl ? "Samenvatting van je aanvraag:" : "Podsumowanie zapytania:",
     "",
@@ -330,7 +331,7 @@ function makeTextEmail(data) {
   }
 
   lines.push("");
-  lines.push(nl ? "Als je een logo, ontwerp of grafisch bestand hebt toegevoegd, nemen we dit mee in de offerte voor DTF-bedrukking." : "Jeśli do formularza dodano logo, projekt lub plik graficzny, uwzględnimy go przy wycenie DTF.");
+  lines.push(nl ? "Als je bestanden hebt toegevoegd, nemen we die mee bij de beoordeling van je aanvraag." : "Jeśli do formularza dodano pliki, uwzględnimy je przy analizie zapytania.");
   lines.push("");
   lines.push("MJ Reclame");
   lines.push("+31 6 832 69 533");
@@ -353,7 +354,7 @@ async function sendCustomerConfirmation(data) {
     return;
   }
 
-  const subject = isDutch(data) ? "MJ Reclame — bevestiging van je DTF-aanvraag" : "MJ Reclame — potwierdzenie zapytania DTF";
+  const subject = isDutch(data) ? "MJ Reclame — bevestiging van je aanvraag" : "MJ Reclame — potwierdzenie zapytania";
 
   await smtpSendRawMail({
     to: customerEmail,
@@ -362,7 +363,7 @@ async function sendCustomerConfirmation(data) {
     text: makeTextEmail(data),
   });
 
-  console.log(`MJ autoresponder: wysłano potwierdzenie DTF do ${customerEmail}.`);
+  console.log(`MJ autoresponder: wysłano potwierdzenie do ${customerEmail}.`);
 }
 
 export default {
